@@ -1,116 +1,71 @@
 <p align="center">
-  <img src="./.github/banner.svg" alt="Alireza Akbarzadeh — Senior Frontend Engineer" width="100%" />
+  <img src="./.github/banner.svg" alt="Alireza Akbarzadeh - Senior Frontend Engineer" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://alireza-akbarzadeh.vercel.app"><img src="https://img.shields.io/badge/Portfolio-0b0d1c?style=for-the-badge&logo=vercel&logoColor=CBACF9" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/alireza-akbarzadeh/"><img src="https://img.shields.io/badge/LinkedIn-0b0d1c?style=for-the-badge&logo=linkedin&logoColor=CBACF9" alt="LinkedIn" /></a>
-  <a href="https://twitter.com/AAkbarzadehDev"><img src="https://img.shields.io/badge/X-0b0d1c?style=for-the-badge&logo=x&logoColor=CBACF9" alt="X" /></a>
-  <a href="mailto:work.alireza.akbarzadeh@gmail.com"><img src="https://img.shields.io/badge/Email-0b0d1c?style=for-the-badge&logo=gmail&logoColor=CBACF9" alt="Email" /></a>
+  <a href="https://alireza-akbarzadeh.vercel.app">Portfolio</a> &nbsp; / &nbsp;
+  <a href="https://www.linkedin.com/in/alireza-akbarzadeh/">LinkedIn</a> &nbsp; / &nbsp;
+  <a href="mailto:work.alireza.akbarzadeh@gmail.com">Let's work together</a>
 </p>
 
----
+## Thoughtful interfaces. Solid engineering.
 
-Senior Frontend Engineer in Tehran. Six years in production web platforms — the
-last four owning frontend architecture for [Tapsi Shop](https://tapsi.shop), a
-high-traffic e-commerce platform.
+I'm **Alireza**, a Senior Frontend Engineer in Tehran with six years of production experience. I help businesses build and improve **React, Next.js and TypeScript** applications, from e-commerce storefronts to dashboards and reusable design systems.
 
-I work at the level of structure rather than screens: **module boundaries, state
-ownership, rendering strategy**, and the standards that keep a growing codebase
-fast to change. Most of what I care about shows up six months later — whether a
-new feature takes a day or a week, whether the design system holds or drifts,
-whether p75 LCP survives the next release.
+At [Tapsi Shop](https://tapsi.shop/), my work spans the storefront, admin and vendor experiences: frontend architecture, performance, shared components and the standards that make a growing codebase easier to maintain.
 
-## What that looks like in practice
+**Available for freelance projects.** Have a design, an existing application or a tricky frontend problem? [Tell me what you're building.](mailto:work.alireza.akbarzadeh@gmail.com)
 
-| | |
-|---|---|
-| **Architecture** | A Feature-Sliced Design module structure across a storefront, an admin panel and a vendor panel, with explicit boundaries for state ownership and data flow — three teams working in parallel without stepping on each other. |
-| **Performance** | ~30% better Core Web Vitals and load performance from a deliberate SSR/SSG and caching strategy, React Profiler work, bundle analysis and image optimization. |
-| **Design systems** | A Storybook-documented design system on design tokens, shared across three products — ~20% faster feature delivery, and UI drift between panels stopped. |
-| **Standards** | Typed API contracts, lint and CI gates, error boundaries, production error monitoring, structured code review. Production bugs down ~20%. |
+## How I can help
+
+- **Build:** responsive web applications and e-commerce interfaces from your designs.
+- **Improve:** loading performance, Core Web Vitals, rendering and image delivery.
+- **Simplify:** module boundaries, state ownership and typed API integration.
+- **Scale:** design tokens, shared components, Storybook and reliable testing workflows.
 
 ## Selected work
 
-<table>
-<tr>
-<td width="50%" valign="top">
+### Immanence Yoga / bilingual wellness platform
 
-### [NovaStudio](https://github.com/alireza-akbarzadeh/NovaStudio)
+A live studio website with English and Persian experiences, right-to-left layouts, a practice library, programs, live-class discovery, memberships and journal content.
 
-An AI-native collaborative IDE in the browser. A Monaco workspace running real
-Node via **WebContainers**, a full git loop with GitHub clone and publish, live
-multiplayer editing (Liveblocks + Yjs), and AI chat grounded in the open files
-and project tree.
+[Visit the website](https://immanenceyoga.ir/)
 
-`Next.js 16` `React 19` `TypeScript` `Convex` `Vercel AI SDK`
+### Luxe / e-commerce application
 
-</td>
-<td width="50%" valign="top">
+A storefront built with **Next.js 16, React 19 and TypeScript**, paired with a separate **Go, Gin and PostgreSQL** API. A full-stack project with clear boundaries between the frontend and backend.
 
-### [Stramify](https://github.com/alireza-akbarzadeh/stramify-vue) · [live](https://stramify.vercel.app)
+[Live storefront](https://luxe-alirezadev95s-projects.vercel.app/) &nbsp; / &nbsp; [Frontend repository](https://github.com/alireza-akbarzadeh/luxe-front) &nbsp; / &nbsp; [Backend repository](https://github.com/alireza-akbarzadeh/luxe)
 
-A Twitch/YouTube-style streaming platform built architecture-first: session auth
-with RBAC, WebSocket chat, a custom player, ranked feeds. Every decision is
-written down as an
-[ADR](https://github.com/alireza-akbarzadeh/stramify-vue/blob/master/docs/DECISIONS.md)
-— including the rejected alternatives.
+### NovaStudio / collaborative browser IDE
 
-`Nuxt 4` `Vue 3` `Postgres` `Drizzle` `WebSockets`
+A Monaco workspace with Node execution through WebContainers, GitHub clone and publish workflows, multiplayer editing with Liveblocks and Yjs, and AI chat grounded in the project context.
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+[Explore the repository](https://github.com/alireza-akbarzadeh/NovaStudio)
 
-### [react-launchpad](https://github.com/alireza-akbarzadeh/react-launchpad)
+### Relicto / gaming platform prototype
 
-An opinionated React starter kit — the defaults I reach for on a new project,
-with the reasoning for each one written down.
+A **Next.js 16 and TypeScript** project for Dota 2 and CS2, with a responsive tournament hub, modular structure and shared design tokens. **The current demo uses mock data; backend integration is in progress.**
 
-`React` `TypeScript` `Vite`
+[Try the UI demo](https://relicto.vercel.app/) &nbsp; / &nbsp; [Explore the repository](https://github.com/alireza-akbarzadeh/Relicto)
 
-</td>
-<td width="50%" valign="top">
+## Open source and learning
 
-### [frontend-handbook](https://github.com/alireza-akbarzadeh/frontend-handbook)
+- [**react-launchpad**](https://github.com/alireza-akbarzadeh/react-launchpad): a React and TypeScript starter for getting new projects underway.
+- [**frontend-handbook**](https://github.com/alireza-akbarzadeh/frontend-handbook): notes and guidance on modern frontend development.
+- [**Stramify**](https://github.com/alireza-akbarzadeh/stramify-vue): a Nuxt and Vue streaming project with documented architecture decisions.
 
-A guide to modern frontend development — what I'd want a mid-level engineer on
-my team to have read.
+## Tools I work with
 
-`MDX` `Mintlify`
-
-</td>
-</tr>
-</table>
-
-## Stack
-
-**Daily** — TypeScript · React · Next.js (App Router, RSC, streaming, caching) ·
-TanStack Query · Tailwind · shadcn/ui · Zod · Vitest / Playwright
-
-**Also work in** — Vue 3 / Nuxt · React Native · Node · Postgres + Drizzle ·
-Nx / Turborepo · Docker · GitHub Actions
-
-**AI** — Claude and LLM APIs in daily development and shipped in product features
-
-## Currently
-
-Building **NovaStudio**, and writing up what I learned running a design system
-across three products.
-
-<details>
-<summary>GitHub activity</summary>
-
-<br />
-
-<img src="https://github-readme-stats.vercel.app/api?username=alireza-akbarzadeh&show_icons=true&hide_border=true&bg_color=0b0d1c&title_color=CBACF9&text_color=BEC1DD&icon_color=7C6BF5" alt="GitHub stats" height="150" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=alireza-akbarzadeh&layout=compact&hide_border=true&bg_color=0b0d1c&title_color=CBACF9&text_color=BEC1DD" alt="Top languages" height="150" />
-
-</details>
+**Frontend:** TypeScript, JavaScript, React, Next.js, Vue / Nuxt, React Native  
+**UI and data:** Tailwind, shadcn/ui, Storybook, TanStack Query, Redux Toolkit, Zustand, Zod  
+**Quality and delivery:** Vitest, Playwright, Docker, GitHub Actions, Nx / Turborepo  
+**Beyond the frontend:** Go, Node.js, PostgreSQL, Drizzle, LLM APIs and AI-assisted development
 
 ---
 
-<p align="center">
-  <sub>Open to senior frontend roles, remote · <a href="mailto:work.alireza.akbarzadeh@gmail.com">work.alireza.akbarzadeh@gmail.com</a></sub>
-</p>
+### Have a project in mind?
+
+Send your website or designs, the main problem you want solved and your target timeline.
+
+[**work.alireza.akbarzadeh@gmail.com**](mailto:work.alireza.akbarzadeh@gmail.com) &nbsp; / &nbsp; [Message me on LinkedIn](https://www.linkedin.com/in/alireza-akbarzadeh/)
