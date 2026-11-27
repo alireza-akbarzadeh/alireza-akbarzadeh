@@ -25,6 +25,16 @@ At [Tapsi Shop](https://tapsi.shop/), my work spans the storefront, admin and ve
 
 ## Selected work
 
+### Tapsi Shop / production e-commerce platform
+
+My professional work as a **Senior Frontend Developer** on Tapsi Shop's storefront, admin and vendor interfaces, in collaboration with the wider product and engineering team.
+
+- Frontend architecture and clear module boundaries across three interfaces.
+- Shared components and a Storybook-documented design system.
+- Typed API integration, state and form management, and page performance improvements.
+
+[Visit Tapsi Shop](https://tapsi.shop/)
+
 ### Immanence Yoga / bilingual wellness platform
 
 A live studio website with English and Persian experiences, right-to-left layouts, a practice library, programs, live-class discovery, memberships and journal content.
