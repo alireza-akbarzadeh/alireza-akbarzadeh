@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Globe, Mail, MapPin } from "lucide-react";
 // Brand marks come from Tabler, not lucide, which dropped them in v1 — the
@@ -111,38 +112,45 @@ export default function ResumePage() {
 
         <article className="mt-12 print:mt-0">
           <header>
-            <h1 className="text-[2rem] font-semibold leading-[1.05] tracking-tighter text-ink sm:text-5xl print:text-[26pt]">
-              {resumeHeader.name}
-            </h1>
-
-            {/* A short accent rule under the name rather than a full-width one:
-                it reads as a signature mark, and it is the only place on the
-                page where the brand colour appears at size. */}
-            <span
-              aria-hidden="true"
-              className="mt-4 block h-0.5 w-12 rounded-full bg-accent-brand print:hidden"
-            />
-
-            {/* Meta as discrete items rather than one dot-joined sentence — at
-                375px the joined version wrapped mid-separator and left an
-                orphaned "·" at the start of a line. */}
-            <ul className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-body-lg text-body print:mt-2 print:text-[11pt]">
-              <li className="font-medium text-ink">{resumeHeader.title}</li>
-              <li aria-hidden="true" className="text-faint">
-                ·
-              </li>
-              <li className="inline-flex items-center gap-1.5">
-                <MapPin
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 sm:gap-8 print:block">
+              <div>
+                <h1 className="text-[2rem] font-semibold leading-[1.05] tracking-tighter text-ink sm:text-5xl print:text-[26pt]">
+                  {resumeHeader.name}
+                </h1>
+                <span
                   aria-hidden="true"
-                  className="h-3.5 w-3.5 text-faint print:hidden"
+                  className="mt-4 block h-0.5 w-12 rounded-full bg-accent-brand print:hidden"
                 />
-                {resumeHeader.location}
-              </li>
-              <li aria-hidden="true" className="text-faint">
-                ·
-              </li>
-              <li>{resumeHeader.languages}</li>
-            </ul>
+                <ul className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-body-sm text-body sm:mt-4 sm:text-body-lg print:mt-2 print:text-[11pt]">
+                  <li className="basis-full font-medium text-ink sm:basis-auto print:basis-auto">
+                    {resumeHeader.title}
+                  </li>
+                  <li aria-hidden="true" className="hidden text-faint sm:block print:block">
+                    ·
+                  </li>
+                  <li className="inline-flex items-center gap-1.5">
+                    <MapPin
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 shrink-0 text-faint print:hidden"
+                    />
+                    {resumeHeader.location}
+                  </li>
+                  <li aria-hidden="true" className="hidden text-faint sm:block print:block">
+                    ·
+                  </li>
+                  <li>{resumeHeader.languages}</li>
+                </ul>
+              </div>
+              <Image
+                src="/portrait-studio.webp"
+                alt=""
+                width={420}
+                height={420}
+                sizes="(min-width: 640px) 128px, 80px"
+                loading="eager"
+                className="aspect-square size-20 self-start rounded-card border border-hairline object-cover sm:size-32 sm:self-center print:hidden"
+              />
+            </div>
 
             {/* The address is the payload and stays plain text for the ATS and
                 for anyone reading this on paper; the icon only makes the row
