@@ -53,7 +53,7 @@ export const ArchitectureDiagram = ({
       </div>
 
       <p className="font-mono text-mono-eyebrow uppercase tracking-widest text-faint">
-        Shared layers
+        Architecture decisions
       </p>
 
       <ol className="mt-4 space-y-px overflow-hidden rounded-card border border-hairline bg-hairline">

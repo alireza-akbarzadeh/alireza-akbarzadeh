@@ -7,6 +7,7 @@ import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
 import { contactEmail, socialMedia, workExperience } from "@/data";
 import {
   resumeHeader,
+  resumeOpenSource,
   resumeProjects,
   resumeRoles,
   resumeSkills,
@@ -269,6 +270,23 @@ export default function ResumePage() {
                 </li>
               ))}
             </ol>
+          </ResumeSection>
+
+          <ResumeSection title="Open-source work">
+            <ul className="space-y-3 print:space-y-0.5 print:text-[8.5pt] print:leading-tight">
+              {resumeOpenSource.map(({ title, href, description }) => (
+                <li
+                  key={href}
+                  className="text-body-md text-body print:break-inside-avoid print:text-[8.5pt] print:leading-tight"
+                >
+                  <a className={`font-medium text-ink ${textLink}`} href={href}>
+                    {title}
+                  </a>
+                  {" — "}
+                  {description}
+                </li>
+              ))}
+            </ul>
           </ResumeSection>
         </article>
       </main>

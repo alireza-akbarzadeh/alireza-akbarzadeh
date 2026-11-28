@@ -126,7 +126,7 @@ test.describe("SEO surfaces", () => {
   });
 
   test("the CV PDF is downloadable", async ({ request }) => {
-    // The site's download must serve the supplied résumé as a PDF.
+    // The site's download must serve the published résumé as a PDF.
     const response = await request.get("/alireza-akbarzadeh-cv.pdf");
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toContain("pdf");

@@ -1,11 +1,13 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
-import { contactEmail, heroFacts } from "@/data";
+import { heroFacts } from "@/data";
+import { featuredProjectPath } from "@/data/projects";
 import { DURATION, EASE, STAGGER } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import HeroCanvas from "./hero/HeroCanvas";
@@ -142,39 +144,39 @@ const Hero = () => {
           page loads.
           </p>
 
-          <div className="mt-7 grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3 md:mt-9">
+          <div className="mt-7 grid grid-cols-1 gap-2.5 min-[375px]:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] sm:flex sm:flex-wrap sm:items-center sm:gap-3 md:mt-9">
             {/* Magnetic on both hero CTAs, and nowhere else on the page except
               the contact close. The transform lands on the wrapper while the
               entrance timeline animates `y` on the anchor inside it, so the two
               never write to the same element. */}
             <MagneticButton>
-              <a
-                href="#projects"
+              <Link
+                href={featuredProjectPath}
                 data-animate="cta"
                 className={cn(
                   button({ variant: "primary", shape: "pill" }),
-                  "group min-h-12 w-full px-3 sm:w-auto sm:px-7",
+                  "group h-auto min-h-12 w-full px-3 py-2 text-center leading-snug whitespace-normal sm:w-auto sm:px-7",
                 )}
               >
-              Explore my work
+                Read the Tapsi Shop case study
                 <ArrowRight
                   aria-hidden="true"
-                  className="hidden size-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none sm:block"
+                  className="hidden size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none sm:block"
                 />
-              </a>
+              </Link>
             </MagneticButton>
 
             <MagneticButton>
-              <a
-                href={`mailto:${contactEmail}`}
+              <Link
+                href="/resume"
                 data-animate="cta"
                 className={cn(
                   button({ variant: "secondary", shape: "pill" }),
-                  "min-h-12 w-full px-3 sm:w-auto sm:px-7",
+                  "h-full min-h-12 w-full px-3 sm:h-12 sm:w-auto sm:px-7",
                 )}
               >
-              Email me
-              </a>
+                View résumé
+              </Link>
             </MagneticButton>
           </div>
         </div>

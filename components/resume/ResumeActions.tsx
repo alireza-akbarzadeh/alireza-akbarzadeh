@@ -5,7 +5,7 @@ import { Download, Printer } from "lucide-react";
 import { resumeHeader, resumePdfPath } from "@/data/resume";
 import { button } from "../ui/Button";
 
-/** Download serves the supplied CV. Print uses the web résumé's print styles. */
+/** Download serves the published CV. Print uses the web résumé's print styles. */
 const ResumeActions = () => (
   <div className="flex flex-wrap items-center gap-3 print:hidden">
     <a

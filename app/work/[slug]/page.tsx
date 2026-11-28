@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Play } from "lucide-react";
 
 import { contactEmail } from "@/data";
 import { getProject, projects } from "@/data/projects";
@@ -61,6 +61,10 @@ export default async function ProjectPage({ params }: Params) {
   // breakdown panels gets a matching index without touching this file.
   const railItems = [
     { id: "overview", label: "Overview" },
+    ...(project.comparison
+      ? [{ id: "project-comparison", label: "Before and after" }]
+      : []),
+    ...(project.demo ? [{ id: "project-demo", label: "Guided tour" }] : []),
     ...project.sections.map((section) => ({
       id: sectionAnchorId("breakdown", section),
       label: section.label,
@@ -145,6 +149,12 @@ export default async function ProjectPage({ params }: Params) {
           </Reveal>
 
           <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-10">
+            {project.demo ? (
+              <a href="#project-demo" className={button({ variant: "primary" })}>
+                <Play aria-hidden="true" className="size-4" />
+                Watch the guided tour
+              </a>
+            ) : null}
             {project.links.map((link) => (
               <a
                 key={link.href}
@@ -162,6 +172,83 @@ export default async function ProjectPage({ params }: Params) {
 
           <div className="mt-14 flex flex-col gap-7 md:mt-24 lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:items-start lg:gap-16">
             <div className="order-2 min-w-0 lg:order-first">
+              {project.comparison ? (
+                <section
+                  id="project-comparison"
+                  aria-labelledby="project-comparison-heading"
+                  className="mb-14 scroll-mt-28 md:mb-20"
+                >
+                  <h2
+                    id="project-comparison-heading"
+                    className="text-heading-md text-ink"
+                  >
+                    {project.comparison.title}
+                  </h2>
+                  <p className="mt-3 max-w-prose text-body-md leading-relaxed text-body">
+                    {project.comparison.lead}
+                  </p>
+                  <dl className="mt-6 grid gap-px overflow-hidden rounded-panel border border-hairline bg-hairline sm:grid-cols-2">
+                    <div className="min-w-0 bg-canvas-elevated p-5 sm:p-6">
+                      <dt className="font-mono text-mono-eyebrow uppercase tracking-widest text-mute">
+                        Before
+                      </dt>
+                      <dd className="mt-3 text-body-md leading-relaxed text-body">
+                        {project.comparison.before}
+                      </dd>
+                    </div>
+                    <div className="min-w-0 bg-canvas-elevated p-5 sm:p-6">
+                      <dt className="font-mono text-mono-eyebrow uppercase tracking-widest text-accent-brand">
+                        After
+                      </dt>
+                      <dd className="mt-3 text-body-md leading-relaxed text-body">
+                        {project.comparison.after}
+                      </dd>
+                    </div>
+                  </dl>
+                  <p className="mt-5 border-l-2 border-accent-brand pl-4 text-body-md leading-relaxed text-ink">
+                    {project.comparison.outcome}
+                  </p>
+                </section>
+              ) : null}
+
+              {project.demo ? (
+                <section
+                  id="project-demo"
+                  aria-labelledby="project-demo-heading"
+                  className="mb-14 scroll-mt-28 md:mb-20"
+                >
+                  <h2
+                    id="project-demo-heading"
+                    className="text-heading-md text-ink"
+                  >
+                    {project.demo.title}
+                  </h2>
+                  <p
+                    id="project-demo-description"
+                    className="mt-3 max-w-prose text-body-md leading-relaxed text-body"
+                  >
+                    {project.demo.description}
+                  </p>
+                  <video
+                    aria-labelledby="project-demo-heading"
+                    aria-describedby="project-demo-description"
+                    className="mt-6 aspect-[131/108] w-full rounded-panel border border-hairline bg-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-brand"
+                    controls
+                    playsInline
+                    preload="none"
+                    poster={project.demo.poster}
+                    src={project.demo.src}
+                  />
+                  <a
+                    href={project.demo.tourUrl}
+                    className={cn(button({ variant: "secondary", size: "md" }), "mt-4 min-h-11")}
+                  >
+                    Explore the interactive tour
+                    <ArrowUpRight aria-hidden="true" className="size-4" />
+                  </a>
+                </section>
+              ) : null}
+
               <section aria-labelledby="project-breakdown">
                 <h2
                   id="project-breakdown"

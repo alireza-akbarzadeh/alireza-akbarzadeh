@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 
-import { getProject } from "@/data/projects";
+import { featuredProjectPath, featuredProjectSlug, getProject } from "@/data/projects";
 import Section from "./ui/Section";
 import SectionGrid from "./ui/SectionGrid";
 
@@ -10,10 +10,8 @@ import SectionGrid from "./ui/SectionGrid";
  * them. It reads from the same project record the detail page uses, so the two
  * can't tell different stories about the same work.
  */
-const FEATURED_SLUG = "tapsi-shop";
-
 const CaseStudy = () => {
-  const project = getProject(FEATURED_SLUG);
+  const project = getProject(featuredProjectSlug);
   if (!project) notFound();
 
   return (
@@ -31,7 +29,7 @@ const CaseStudy = () => {
       <SectionGrid sections={project.sections} />
 
       <a
-        href={`/work/${project.slug}`}
+        href={featuredProjectPath}
         className="group mt-8 inline-flex items-center gap-1.5 rounded-button font-mono text-body-sm text-mute transition-colors hover:text-accent-brand focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-brand focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
       >
         Read the Tapsi Shop case study

@@ -1,6 +1,6 @@
 /**
  * Renders a local PDF of /resume for print layout checks.
- * The site serves Alireza's supplied CV from public/.
+ * The site serves the published CV from public/.
  */
 import { spawn } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";

@@ -14,9 +14,7 @@ gsap.registerPlugin(useGSAP);
  *
  * The effect is anticipation, not decoration: the control leans into the cursor
  * before the click lands, which makes a primary CTA feel like it has weight.
- * Kept to the two primary actions on the site — "See my work" and "Get in
- * touch" — because a page where everything is magnetic is a page where nothing
- * reads as primary.
+ * Reserved for the main actions in the hero and contact sections.
  *
  * Wrapping rather than cloning: the child keeps its own element, its own
  * classes and its own semantics (these are anchors, and they stay anchors), and

@@ -57,7 +57,7 @@ export const resumeRoles: ResumeRole[] = [
     link: { label: "tapsi.shop", href: "https://tapsi.shop/" },
     bullets: [
       "Own frontend architecture across three product interfaces, introducing Feature-Sliced Design and explicit boundaries for state ownership, data flow and feature isolation.",
-      "Improved load performance by roughly 30% through SSR/SSG, caching, bundle analysis, React profiling and image optimization with Sharp.",
+      "Improved load performance by roughly 30% on the Tapsi Shop storefront homepage through caching. Also worked on SSR/SSG, bundle analysis, React profiling and image optimization with Sharp.",
       "Built a shared, Storybook-documented design system using design tokens and Atomic Design, accelerating feature delivery by around 20% across three products.",
       "Introduced typed API contracts, CI checks, error boundaries and production monitoring; mentored engineers through code review and technical sessions, helping reduce production bugs by roughly 20%.",
     ],
@@ -123,6 +123,19 @@ export const resumeProjects: ResumeProject[] = [
       { label: "UI demo", href: "https://relicto.vercel.app/" },
       { label: "Repository", href: "https://github.com/alireza-akbarzadeh/Relicto" },
     ],
+  },
+];
+
+export const resumeOpenSource = [
+  {
+    title: "React Launchpad",
+    href: "https://github.com/alireza-akbarzadeh/react-launchpad",
+    description: "React and TypeScript starter with Storybook and Vitest.",
+  },
+  {
+    title: "Frontend Handbook",
+    href: "https://github.com/alireza-akbarzadeh/frontend-handbook",
+    description: "Mintlify documentation for HTML, CSS, JavaScript and frontend practices.",
   },
 ];
 
