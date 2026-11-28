@@ -28,7 +28,7 @@ const ResumeActions = () => (
       className={button({ variant: "primary", shape: "pill", size: "md" })}
     >
       <Download aria-hidden="true" className="h-4 w-4" />
-      Download CV
+      Download PDF
     </a>
 
     <button

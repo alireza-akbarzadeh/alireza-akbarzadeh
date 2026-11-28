@@ -29,7 +29,7 @@ gsap.registerPlugin(useGSAP);
  * settings, browser zoom — pushes the section taller rather than overflowing it.
  */
 const HERO_HEIGHT =
-  "relative isolate flex min-h-[min(100svh,54rem)] flex-col pb-10 pt-24 md:pb-12 lg:pt-20";
+  "relative isolate flex flex-col pb-8 pt-[calc(5rem+env(safe-area-inset-top))] md:pb-12 lg:min-h-[min(100svh,54rem)]";
 
 /**
  * One line of the headline, in two nested elements.
@@ -111,7 +111,7 @@ const Hero = () => {
   return (
     <section ref={container} id="top" className={HERO_HEIGHT}>
       <div className="grid flex-1 items-center lg:grid-cols-[minmax(0,1.16fr)_minmax(0,1fr)]">
-        <div className="relative z-10 py-6 md:py-10">
+        <div className="relative z-10 py-5 md:py-10">
           <p data-animate="eyebrow">
             <span className="inline-flex items-center gap-2.5 rounded-pill border border-hairline bg-canvas-elevated/60 py-1.5 pl-3 pr-4 backdrop-blur-sm">
               <span
@@ -125,9 +125,9 @@ const Hero = () => {
           </p>
 
           <h1 className="mt-7 text-[clamp(2.25rem,8.6vw,5.5rem)] font-bold leading-[0.94] tracking-[-0.055em] text-ink lg:text-[clamp(3.1rem,5.5vw,4.72rem)]">
-            <Line>I build frontends</Line>
+          <Line>I make complex</Line>
             <Line>
-              that stay <span className="text-accent-brand">fast</span>
+            frontends <span className="text-accent-brand">easier</span>
             </Line>
             <Line>to change.</Line>
           </h1>
@@ -136,14 +136,13 @@ const Hero = () => {
             data-animate="lede"
             className="mt-7 max-w-[32rem] text-body-lg leading-relaxed text-body md:mt-8"
           >
-            Six years in production web platforms — the last four owning
-            frontend architecture at Tapsi Shop, a high-traffic e-commerce
-            platform spanning storefront, admin and vendor panels. Module
-            boundaries, state ownership, rendering strategy, and the standards
-            that keep a growing codebase fast to change.
+          I&apos;m Alireza. I lead frontend architecture across the storefront,
+          admin panel, and vendor tools at Tapsi Shop. I work on the decisions
+          that shape how those products grow, from what teams share to how each
+          page loads.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3 md:mt-9">
+          <div className="mt-7 grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3 md:mt-9">
             {/* Magnetic on both hero CTAs, and nowhere else on the page except
               the contact close. The transform lands on the wrapper while the
               entrance timeline animates `y` on the anchor inside it, so the two
@@ -154,13 +153,13 @@ const Hero = () => {
                 data-animate="cta"
                 className={cn(
                   button({ variant: "primary", shape: "pill" }),
-                  "group",
+                  "group min-h-12 w-full px-3 sm:w-auto sm:px-7",
                 )}
               >
-                See my work
+              Explore my work
                 <ArrowRight
                   aria-hidden="true"
-                  className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                  className="hidden size-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none sm:block"
                 />
               </a>
             </MagneticButton>
@@ -169,9 +168,12 @@ const Hero = () => {
               <a
                 href={`mailto:${contactEmail}`}
                 data-animate="cta"
-                className={button({ variant: "secondary", shape: "pill" })}
+                className={cn(
+                  button({ variant: "secondary", shape: "pill" }),
+                  "min-h-12 w-full px-3 sm:w-auto sm:px-7",
+                )}
               >
-                Get in touch
+              Email me
               </a>
             </MagneticButton>
           </div>
@@ -182,15 +184,19 @@ const Hero = () => {
       {/* Proof rail, pinned to the foot of the fold rather than floating in the
           middle of it — the numbers are the last thing read before the scroll,
           and the rule under them is what tells you there is a scroll. */}
-      <div className="relative z-10 mt-6 border-t border-hairline pt-7 lg:mt-8">
+      <div className="relative z-10 mt-3 sm:mt-6 sm:border-t sm:border-hairline sm:pt-7 lg:mt-8">
         <div className="flex items-end justify-between gap-6">
-          <dl className="grid flex-1 grid-cols-3 gap-x-5 sm:flex-none sm:gap-x-14">
+          <dl className="grid min-w-0 flex-1 grid-cols-3 gap-px overflow-hidden rounded-panel border border-hairline bg-hairline sm:gap-x-6 sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent lg:flex-none lg:gap-x-12">
             {heroFacts.map((fact) => (
-              <div key={fact.value} data-animate="fact">
-                <dt className="text-xl font-semibold tracking-tight text-ink tabular-nums sm:text-2xl md:text-3xl">
+              <div
+                key={fact.value}
+                data-animate="fact"
+                className="min-w-0 bg-canvas-elevated px-2.5 py-3.5 sm:bg-transparent sm:p-0"
+              >
+                <dt className="text-[1.0625rem] font-semibold tracking-tight text-ink tabular-nums sm:text-2xl md:text-3xl">
                   <CountUp value={fact.value} />
                 </dt>
-                <dd className="mt-1.5 text-body-sm leading-snug text-mute">
+                <dd className="mt-1.5 text-body-sm leading-snug text-body sm:text-mute">
                   {fact.label}
                 </dd>
               </div>

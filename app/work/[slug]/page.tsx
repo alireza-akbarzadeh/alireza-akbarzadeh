@@ -66,20 +66,23 @@ export default async function ProjectPage({ params }: Params) {
       label: section.label,
     })),
     ...(project.architecture
-      ? [{ id: "project-architecture", label: "Architecture" }]
+      ? [{ id: "project-architecture", label: "System architecture" }]
       : []),
     ...(project.shots?.length
-      ? [{ id: "project-screens", label: "Screens" }]
+      ? [{ id: "project-screens", label: "Product screenshots" }]
       : []),
-    { id: "project-stack-section", label: "Stack" },
+    { id: "project-stack-section", label: "Tech stack" },
   ];
 
   return (
     <>
       <Nav />
       <ReadingProgress targetId="case-study-article" />
-      <main id="main" className="mx-auto max-w-6xl px-5 sm:px-8">
-        <article id="case-study-article" className="pt-32 md:pt-40">
+      <main id="main" className="page-gutters mx-auto max-w-6xl">
+        <article
+          id="case-study-article"
+          className="pt-[calc(6rem+env(safe-area-inset-top))] sm:pt-32 md:pt-40"
+        >
           <Reveal>
             <Link
               href="/#projects"
@@ -89,10 +92,10 @@ export default async function ProjectPage({ params }: Params) {
                 aria-hidden="true"
                 className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
               />
-              All work
+              All projects
             </Link>
 
-            <h1 className="mt-8 max-w-4xl text-[2.5rem] font-semibold leading-[1.05] tracking-tighter text-ink sm:text-6xl">
+            <h1 className="mt-6 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tighter text-ink [overflow-wrap:anywhere] sm:mt-8 sm:text-6xl">
               {project.title}
             </h1>
 
@@ -104,24 +107,24 @@ export default async function ProjectPage({ params }: Params) {
           {/* Scannable metadata strip — the facts a reviewer checks first. */}
           <Reveal
             as="dl"
-            className="mt-14 grid grid-cols-1 border-t border-hairline sm:grid-cols-3"
+            className="mt-8 grid grid-cols-1 border-t border-hairline sm:mt-14 sm:grid-cols-3"
           >
             {[
               { term: "Role", value: project.role },
-              { term: "Year", value: project.year },
+              { term: "Timeline", value: project.year },
               { term: "Status", value: project.status },
             ].map((item, i) => (
               <div
                 key={item.term}
                 className={cn(
-                  "py-5 sm:px-6 sm:first:pl-0",
+                  "grid min-w-0 grid-cols-[5.25rem_minmax(0,1fr)] items-baseline gap-3 py-4 sm:block sm:px-6 sm:py-5 sm:first:pl-0",
                   i > 0 && "border-t border-hairline sm:border-l sm:border-t-0"
                 )}
               >
                 <dt className="font-mono text-mono-eyebrow uppercase tracking-widest text-mute">
                   {item.term}
                 </dt>
-                <dd className="mt-2 text-body-md text-ink">{item.value}</dd>
+                <dd className="text-body-md text-ink sm:mt-2">{item.value}</dd>
               </div>
             ))}
           </Reveal>
@@ -129,19 +132,19 @@ export default async function ProjectPage({ params }: Params) {
           {/* A banner band rather than a screenshot: it gives the page a
               visual opening and matches this project's social card exactly, so
               a shared link and the page behind it read as one object. */}
-          <Reveal className="mt-14 overflow-hidden rounded-panel border border-hairline bg-canvas-elevated">
+          <Reveal className="mt-8 overflow-hidden rounded-panel border border-hairline bg-canvas-elevated sm:mt-14">
             <div className="aspect-[21/6] p-2 opacity-80">
               <ProjectMotif slug={project.slug} cols={44} rows={13} />
             </div>
           </Reveal>
 
-          <Reveal id="overview" className="mt-14 max-w-3xl scroll-mt-28">
+          <Reveal id="overview" className="mt-8 max-w-3xl scroll-mt-28 sm:mt-14">
             <p className="text-body-lg leading-relaxed text-body">
               {project.context}
             </p>
           </Reveal>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-10">
             {project.links.map((link) => (
               <a
                 key={link.href}
@@ -157,14 +160,14 @@ export default async function ProjectPage({ params }: Params) {
             ))}
           </div>
 
-          <div className="mt-20 gap-16 md:mt-24 lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:items-start">
-            <div className="lg:order-first">
+          <div className="mt-14 flex flex-col gap-7 md:mt-24 lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:items-start lg:gap-16">
+            <div className="order-2 min-w-0 lg:order-first">
               <section aria-labelledby="project-breakdown">
                 <h2
                   id="project-breakdown"
-                  className="font-mono text-mono-eyebrow uppercase tracking-widest text-mute"
+                  className="text-heading-md text-ink"
                 >
-                  The breakdown
+                  The work in detail
                 </h2>
                 <SectionGrid
                   sections={project.sections}
@@ -176,14 +179,14 @@ export default async function ProjectPage({ params }: Params) {
               {project.architecture ? (
                 <section
                   aria-labelledby="project-architecture-heading"
-                  className="mt-20 scroll-mt-28 md:mt-24"
+                  className="mt-14 scroll-mt-28 md:mt-24"
                   id="project-architecture"
                 >
                   <h2
                     id="project-architecture-heading"
-                    className="font-mono text-mono-eyebrow uppercase tracking-widest text-mute"
+                    className="text-heading-md text-ink"
                   >
-                    Architecture
+                    System architecture
                   </h2>
                   <ArchitectureDiagram
                     spec={project.architecture}
@@ -195,14 +198,14 @@ export default async function ProjectPage({ params }: Params) {
               {project.shots?.length ? (
                 <section
                   aria-labelledby="project-screens-heading"
-                  className="mt-20 scroll-mt-28 md:mt-24"
+                  className="mt-14 scroll-mt-28 md:mt-24"
                   id="project-screens"
                 >
                   <h2
                     id="project-screens-heading"
-                    className="font-mono text-mono-eyebrow uppercase tracking-widest text-mute"
+                    className="text-heading-md text-ink"
                   >
-                    Screens
+                    Product screenshots
                   </h2>
                   <ProjectShots shots={project.shots} className="mt-6" />
                 </section>
@@ -210,14 +213,14 @@ export default async function ProjectPage({ params }: Params) {
 
               <section
                 aria-labelledby="project-stack"
-                className="mt-20 scroll-mt-28 md:mt-24"
+                className="mt-14 scroll-mt-28 md:mt-24"
                 id="project-stack-section"
               >
                 <h2
                   id="project-stack"
-                  className="font-mono text-mono-eyebrow uppercase tracking-widest text-mute"
+                  className="text-heading-md text-ink"
                 >
-                  Stack
+                  Tech stack
                 </h2>
 
                 <Reveal stagger className="mt-6 grid gap-5 md:grid-cols-2">
@@ -267,17 +270,17 @@ export default async function ProjectPage({ params }: Params) {
 
         <section className="border-t border-hairline py-20 text-center">
           <h2 className="text-2xl font-semibold tracking-tight text-ink md:text-heading-lg">
-            Want the longer version?
+            Questions about this project?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-body-md leading-relaxed text-body">
-            Happy to walk through any of the decisions here — including the ones
-            that turned out to be wrong.
+            I&apos;m happy to explain a decision or walk through how a part of
+            the system works.
           </p>
           <a
             href={`mailto:${contactEmail}`}
             className={`${button({ variant: "primary", shape: "pill" })} mt-8`}
           >
-            Get in touch
+            Email me
           </a>
         </section>
 

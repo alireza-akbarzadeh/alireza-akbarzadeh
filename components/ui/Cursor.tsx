@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useMediaQuery } from "@/lib/useMediaQuery";
+import { cn } from "@/lib/utils";
 
 /**
  * A contextual cursor: a small accent dot that trails the pointer, and expands
@@ -46,6 +47,13 @@ const Cursor = () => {
     const current = { x: 0, y: 0 };
     let frame = 0;
     let seen = false;
+    let width = document.documentElement.clientWidth;
+    let height = document.documentElement.clientHeight;
+
+    const onResize = () => {
+      width = document.documentElement.clientWidth;
+      height = document.documentElement.clientHeight;
+    };
 
     const tick = () => {
       const dx = target.x - current.x;
@@ -71,6 +79,10 @@ const Cursor = () => {
     const onMove = (event: PointerEvent) => {
       target.x = event.clientX;
       target.y = event.clientY;
+      const flipX = String(target.x + 176 > width);
+      const flipY = String(target.y + 56 > height);
+      if (node.dataset.flipX !== flipX) node.dataset.flipX = flipX;
+      if (node.dataset.flipY !== flipY) node.dataset.flipY = flipY;
 
       if (!seen) {
         seen = true;
@@ -86,7 +98,8 @@ const Cursor = () => {
     // Delegated, so rows added to the page later are covered without rebinding.
     const onOver = (event: PointerEvent) => {
       const hit = event.target;
-      const match = hit instanceof Element ? hit.closest("[data-cursor]") : null;
+      const match =
+        hit instanceof Element ? hit.closest("[data-cursor]") : null;
       setLabel(match?.getAttribute("data-cursor") ?? null);
     };
 
@@ -99,12 +112,14 @@ const Cursor = () => {
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
     document.addEventListener("pointerover", onOver);
     document.addEventListener("pointerout", onWindowOut);
 
     return () => {
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("resize", onResize);
       document.removeEventListener("pointerover", onOver);
       document.removeEventListener("pointerout", onWindowOut);
     };
@@ -114,12 +129,15 @@ const Cursor = () => {
 
   return (
     <div
-      ref={ref}
       aria-hidden="true"
-      data-visible="false"
-      className="pointer-events-none fixed left-0 top-0 z-60 opacity-0 transition-opacity duration-300 data-[visible=true]:opacity-100"
+      className="pointer-events-none fixed inset-0 z-60 overflow-clip"
     >
-      {/* Offset down and to the right of the pointer rather than centred on it,
+      <div
+        ref={ref}
+        data-visible="false"
+        className="group/cursor absolute left-0 top-0 opacity-0 transition-opacity duration-300 data-[visible=true]:opacity-100"
+      >
+        {/* Offset down and to the right of the pointer rather than centred on it,
           the way a tooltip is. Centred, the marker covers the exact pixel being
           pointed at — over body copy it hides the words under the cursor, and
           over an icon button it reads as a smudge on the icon. The offset also
@@ -128,23 +146,26 @@ const Cursor = () => {
 
           Fixed widths on both states, because a transition between `auto` and a
           length does not animate — the pill would snap open instead. */}
-      <span
-        className={
-          label
-            ? "flex h-9 w-[10rem] translate-x-4 translate-y-5 items-center justify-center rounded-pill border border-hairline bg-canvas-elevated font-mono text-mono-eyebrow uppercase tracking-widest text-ink shadow-floating transition-all duration-300 ease-out-quart"
-            : "flex h-2.5 w-2.5 translate-x-3 translate-y-3.5 items-center justify-center overflow-hidden rounded-pill border border-transparent bg-accent-brand font-mono text-mono-eyebrow uppercase tracking-widest text-transparent transition-all duration-300 ease-out-quart"
-        }
-      >
         <span
-          className={
+          className={cn(
             label
-              ? "opacity-100 transition-opacity duration-200 delay-100"
-              : "opacity-0 transition-opacity duration-100"
-          }
+              ? "flex h-9 w-[10rem] translate-x-4 translate-y-5 items-center justify-center rounded-pill border border-hairline bg-canvas-elevated font-mono text-mono-eyebrow uppercase tracking-widest text-ink shadow-floating"
+              : "flex h-2.5 w-2.5 translate-x-3 translate-y-3.5 items-center justify-center overflow-hidden rounded-pill border border-transparent bg-accent-brand font-mono text-mono-eyebrow uppercase tracking-widest text-transparent",
+            "group-data-[flip-x=true]/cursor:translate-x-[calc(-100%_-_0.75rem)] group-data-[flip-y=true]/cursor:translate-y-[calc(-100%_-_0.75rem)]",
+            "transition-colors duration-200 ease-out-quart",
+          )}
         >
-          {label}
+          <span
+            className={
+              label
+                ? "opacity-100 transition-opacity duration-200 delay-100"
+                : "opacity-0 transition-opacity duration-100"
+            }
+          >
+            {label}
+          </span>
         </span>
-      </span>
+      </div>
     </div>
   );
 };

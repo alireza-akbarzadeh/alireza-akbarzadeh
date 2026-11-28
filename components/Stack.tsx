@@ -68,15 +68,15 @@ const Stack = () => {
   return (
     <Section
       id="stack"
-      eyebrow="Stack"
-      title="What I work with, and how often"
-      lede="Grouped by real usage rather than by category, so the list says something about depth instead of breadth."
+      eyebrow="Tools"
+      title="Tools I use to build and ship"
+      lede="React, Next.js, and TypeScript are my day-to-day stack. Here’s what I reach for across the rest of the work."
     >
       <div ref={container}>
         {/* The marquee is the recognisable surface — logos moving past before
             the reader has committed to reading anything. The grid below is
             where the actual claim gets made. */}
-        <LogoMarquee className="-mx-5 mb-14 border-y border-hairline sm:-mx-8" />
+        <LogoMarquee className="mb-14 hidden border-y border-hairline md:block" />
 
         <div className="grid gap-5 md:grid-cols-2">
           {stackGroups.map((group) => {

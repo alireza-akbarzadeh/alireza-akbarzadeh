@@ -22,18 +22,17 @@ export default function Error({
         Error
       </p>
       <h1 className="max-w-xl text-3xl font-semibold tracking-tight text-ink md:text-heading-lg">
-        Something broke on this page.
+        This page couldn&apos;t load
       </h1>
       <p className="max-w-md text-body-md leading-relaxed text-body">
-        This one is on me, not you. Try again — if it keeps happening, the rest
-        of the site still works.
+        Try loading it again or return to the portfolio.
       </p>
       <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
         <Button onClick={reset} variant="primary" shape="pill">
           Try again
         </Button>
         <Link href="/" className={button({ variant: "secondary", shape: "pill" })}>
-          Back home
+          Back to portfolio
         </Link>
       </div>
     </main>

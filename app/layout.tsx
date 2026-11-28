@@ -31,7 +31,7 @@ const inter = Inter({
 
 const title = "Alireza Akbarzadeh — Senior Frontend Engineer";
 const description =
-  "Senior Frontend Engineer with six years in production web platforms. Frontend architecture, design systems and performance — React, Next.js and TypeScript.";
+  "Alireza Akbarzadeh is a senior frontend engineer in Tehran. Explore his work on frontend architecture, design systems, and web performance.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -72,6 +72,7 @@ export const metadata: Metadata = {
  * Values are the resolved --canvas token for each theme.
  */
 export const viewport: Viewport = {
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fafafa" },
     { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },

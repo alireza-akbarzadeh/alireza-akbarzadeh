@@ -34,7 +34,7 @@ const CaseStudy = () => {
         href={`/work/${project.slug}`}
         className="group mt-8 inline-flex items-center gap-1.5 rounded-button font-mono text-body-sm text-mute transition-colors hover:text-accent-brand focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-brand focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
       >
-        Read the full case study
+        Read the Tapsi Shop case study
         <ArrowUpRight
           aria-hidden="true"
           className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

@@ -19,7 +19,7 @@ const ICONS: Record<string, TablerIcon> = {
 };
 
 const Footer = () => (
-  <footer className="border-t border-hairline py-10">
+  <footer className="border-t border-hairline pt-9 pb-[calc(2.25rem+env(safe-area-inset-bottom))]">
     <div className="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row">
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <p className="text-body-sm text-mute">
@@ -47,6 +47,7 @@ const Footer = () => (
                   variant: "chrome",
                   shape: "square",
                   size: "icon",
+                  className: "min-h-11 min-w-11 rounded-card sm:min-h-0 sm:min-w-0 sm:rounded-button",
                 })}
               >
                 <Icon aria-hidden="true" className="h-4 w-4" />

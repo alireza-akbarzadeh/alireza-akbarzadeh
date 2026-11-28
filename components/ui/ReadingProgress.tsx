@@ -53,7 +53,7 @@ const ReadingProgress = ({ targetId }: { targetId: string }) => {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-16 z-50 h-px"
+      className="pointer-events-none fixed inset-x-0 top-[calc(4rem+env(safe-area-inset-top))] z-50 h-px"
     >
       <div
         ref={bar}

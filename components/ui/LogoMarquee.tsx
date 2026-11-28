@@ -37,7 +37,7 @@ const LogoMarquee = ({ className }: { className?: string }) => {
 
       // Reduced motion gets the strip, standing still. The marks are content —
       // hiding them would remove information, not just movement.
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         // Measured after layout so the wrap distance matches what is on screen.
         const distance = half.offsetWidth;
         if (!distance) return;

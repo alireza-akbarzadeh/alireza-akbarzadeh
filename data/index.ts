@@ -2,37 +2,37 @@ export const navItems = [
   { name: "About", link: "#about" },
   { name: "Work", link: "#projects" },
   { name: "Experience", link: "#experience" },
-  { name: "Stack", link: "#stack" },
+  { name: "Tools", link: "#stack" },
   { name: "Contact", link: "#contact" },
 ];
 
 /** Recruiter-scannable proof points, shown under the hero CTAs. */
 export const heroFacts = [
-  { value: "6 yrs", label: "in production web platforms" },
-  { value: "3 products", label: "on one shared design system" },
-  { value: "~30%", label: "faster Core Web Vitals" },
+  { value: "6 years", label: "building production web apps" },
+  { value: "3 products", label: "share one design system" },
+  { value: "~30%", label: "better load performance at Tapsi Shop" },
 ];
 
 export const principles = [
   {
     id: 1,
-    title: "Boundaries before features",
-    body: "Where state lives and how data crosses module lines is decided first. Most frontend pain a year in traces back to a boundary nobody drew on day one.",
+    title: "Give state a clear owner",
+    body: "Decide which feature owns the data and how other features can use it. A teammate should be able to trace a change without searching the whole app.",
   },
   {
     id: 2,
-    title: "One system, not five opinions",
-    body: "Design tokens and a documented component layer, so three products look like one product and a new screen is assembly rather than invention.",
+    title: "Share the patterns teams repeat",
+    body: "Keep tokens and reusable components in Storybook, with examples of how to use them. Teams can build their own screens without solving the same UI problems again.",
   },
   {
     id: 3,
-    title: "Make the safe path the easy path",
-    body: "Typed API contracts, lint and CI gates, error boundaries, monitoring. Standards should catch mistakes before review does.",
+    title: "Catch mistakes early",
+    body: "Typed API contracts and CI checks catch common mistakes before release. Error boundaries and monitoring help us find the issues that only show up in production.",
   },
   {
     id: 4,
-    title: "Measure, then claim",
-    body: "Rendering strategy and bundle size judged against real numbers. If I say it got 30% faster, there is a before and after behind it.",
+    title: "Compare the before and after",
+    body: "I use Core Web Vitals and bundle analysis to judge changes to rendering, caching, or code splitting. I want to know which change helped and by how much.",
   },
 ];
 
@@ -42,8 +42,8 @@ export const principles = [
 export const stackGroups = [
   {
     id: 1,
-    label: "Daily",
-    note: "What I reach for without thinking",
+    label: "Frontend",
+    note: "My day-to-day stack",
     items: [
       "TypeScript",
       "React",
@@ -57,8 +57,8 @@ export const stackGroups = [
   },
   {
     id: 2,
-    label: "Also work in",
-    note: "Shipped production code in all of these",
+    label: "Other production tools",
+    note: "Mobile, backend, and data",
     items: [
       "Vue 3 / Nuxt",
       "React Native",
@@ -71,8 +71,8 @@ export const stackGroups = [
   },
   {
     id: 3,
-    label: "Quality",
-    note: "How the work stays correct",
+    label: "Testing and performance",
+    note: "From local checks to production",
     items: [
       "Vitest / Jest",
       "Playwright",
@@ -84,8 +84,8 @@ export const stackGroups = [
   },
   {
     id: 4,
-    label: "Platform & AI",
-    note: "Around the app",
+    label: "Build tools and AI",
+    note: "For development and delivery",
     items: [
       "Nx / Turborepo",
       "Docker",
@@ -117,14 +117,14 @@ export const workExperience: WorkExperience[] = [
     title: "Senior Frontend Engineer",
     company: "Tapsi Shop",
     period: "Jun 2022 — Present",
-    desc: "Own the frontend architecture across storefront, admin and vendor panels. Introduced Feature-Sliced Design module boundaries, a Storybook-documented design system shared across three products, and the standards the frontend runs on — typed API contracts, lint and CI gates, error boundaries and production error monitoring.",
+    desc: "Lead frontend architecture across the storefront, admin, and vendor panels. I introduced clear module boundaries and a shared design system in Storybook. I also set up typed API contracts, CI checks, and production error monitoring.",
   },
   {
     id: 2,
     title: "Frontend Developer",
     company: "Digialpha",
     period: "Apr 2021 — Apr 2022",
-    desc: "Built three production products in React, Next.js and TypeScript — a cryptocurrency trading platform, an e-commerce storefront and an internal knowledge management system. Engineered the real-time trading interface with live price and order-book updates, and built the shared component library used across all three.",
+    desc: "Built three web apps with React, Next.js, and TypeScript across trading, e-commerce, and internal knowledge management. I developed the trading interface with live prices and order books, and built the component library used by all three apps.",
   },
 ];
 
@@ -147,7 +147,7 @@ export const socialMedia: SocialLink[] = [
     id: 2,
     icon: "x",
     label: "X",
-    href: "https://twitter.com/AAkbarzadehDev",
+    href: "https://x.com/AAkbarzadehDev",
   },
   {
     id: 3,

@@ -9,16 +9,17 @@ export default function NotFound() {
         404
       </p>
       <h1 className="max-w-xl text-3xl font-semibold tracking-tight text-ink md:text-heading-lg">
-        That page doesn&apos;t exist.
+        Page not found
       </h1>
       <p className="max-w-md text-body-md leading-relaxed text-body">
-        The link may be out of date. Everything lives on one page here.
+        The link may be out of date. You can find the current case studies and
+        résumé from the portfolio.
       </p>
       <Link
         href="/"
         className={`${button({ variant: "secondary", shape: "pill" })} mt-2`}
       >
-        Back home
+        Back to portfolio
       </Link>
     </main>
   );
