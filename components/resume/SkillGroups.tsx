@@ -46,13 +46,13 @@ const splitSkills = (items: string): string[] => {
 };
 
 export const SkillGroups = ({ groups }: { groups: ResumeSkillGroup[] }) => (
-  <dl className="grid gap-3 sm:grid-cols-2 print:block print:space-y-1.5">
+  <dl className="grid gap-3 sm:grid-cols-2 print:block print:space-y-0.5 print:text-[9pt] print:leading-tight">
     {groups.map((group) => (
       <div
         key={group.label}
         className="rounded-card border border-hairline bg-canvas-elevated p-4 print:break-inside-avoid print:rounded-none print:border-0 print:bg-transparent print:p-0"
       >
-        <dt className="font-mono text-mono-eyebrow uppercase tracking-widest text-mute print:inline print:text-[9pt] print:font-medium print:normal-case print:tracking-normal print:text-ink">
+        <dt className="font-mono text-mono-eyebrow uppercase tracking-widest text-mute print:inline print:text-[9pt] print:leading-tight print:font-medium print:normal-case print:tracking-normal print:text-ink">
           {group.label}
           <span className="hidden print:inline">: </span>
         </dt>

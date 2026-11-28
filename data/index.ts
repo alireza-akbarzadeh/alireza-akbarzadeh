@@ -116,14 +116,14 @@ export const workExperience: WorkExperience[] = [
     id: 1,
     title: "Senior Frontend Engineer",
     company: "Tapsi Shop",
-    period: "Jun 2022 — Present",
+    period: "Aug 2022 — Present",
     desc: "Lead frontend architecture across the storefront, admin, and vendor panels. I introduced clear module boundaries and a shared design system in Storybook. I also set up typed API contracts, CI checks, and production error monitoring.",
   },
   {
     id: 2,
     title: "Frontend Developer",
     company: "Digialpha",
-    period: "Apr 2021 — Apr 2022",
+    period: "Jul 2021 — May 2022",
     desc: "Built three web apps with React, Next.js, and TypeScript across trading, e-commerce, and internal knowledge management. I developed the trading interface with live prices and order books, and built the component library used by all three apps.",
   },
 ];
