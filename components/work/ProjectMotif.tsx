@@ -21,14 +21,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
  * depiction of it — a generated picture pretending to be a product screenshot
  * would be the same lie as a stock image, just more work.
  *
- * Two animations, chosen so the cost stays flat as the list grows:
- *
- *  - The field materialises once on scroll-in, staggered across the grid so it
- *    sweeps rather than popping. `opacity` only — 364 circles changing radius
- *    at once would be reflowing the SVG on every frame.
- *  - The accent cells then breathe continuously. There are only about two dozen
- *    of them per motif, which is what makes a permanent animation affordable
- *    here; running it on every cell would not be.
+ * The field sweeps in once. It stays at rest while the project is being read.
  */
 const GAP = 13;
 const PAD = 14;
@@ -56,7 +49,6 @@ export const ProjectMotif = ({
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const cells = ref.current?.querySelectorAll("[data-cell]");
-        const accents = ref.current?.querySelectorAll("[data-accent]");
         if (!cells?.length) return;
 
         const reveal = gsap.from(cells, {
@@ -73,25 +65,11 @@ export const ProjectMotif = ({
           scrollTrigger: { trigger: ref.current, start: "top 90%", once: true },
         });
 
-        const pulse = accents?.length
-          ? gsap.to(accents, {
-              attr: { r: "+=1.1" },
-              opacity: 0.55,
-              duration: 1.6,
-              ease: "sine.inOut",
-              repeat: -1,
-              yoyo: true,
-              stagger: { grid: [rows, cols], from: "center", amount: 1.2 },
-            })
-          : null;
-
-        return () => {
-          reveal.kill();
-          pulse?.kill();
-        };
+        return () => reveal.kill();
       });
+      return () => mm.revert();
     },
-    { scope: ref, dependencies: [slug, cols, rows] }
+    { scope: ref, dependencies: [slug, cols, rows] },
   );
 
   return (
@@ -106,7 +84,6 @@ export const ProjectMotif = ({
         <circle
           key={`${cell.x}-${cell.y}`}
           data-cell
-          {...(cell.accent ? { "data-accent": "" } : {})}
           cx={PAD + cell.x * GAP}
           cy={PAD + cell.y * GAP}
           r={cell.r}
