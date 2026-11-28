@@ -1,17 +1,3 @@
-/**
- * Résumé content.
- *
- * Kept separate from `data/index.ts` on purpose, and the duplication is
- * deliberate rather than accidental:
- *
- * - The homepage groups tools by how they are used. The CV groups skills by
- *   category so they are easy to scan.
- * - Experience bullets belong to the CV; the homepage renders one prose
- *   paragraph per role. The *identity* of each role — title, company, period —
- *   is not duplicated: it is read from `workExperience`, so the two surfaces
- *   can never disagree about where he worked or when.
- */
-
 export type ResumeSkillGroup = {
   label: string;
   items: string;
@@ -20,128 +6,124 @@ export type ResumeSkillGroup = {
 export const resumeHeader = {
   name: "Alireza Akbarzadeh",
   title: "Senior Frontend Engineer",
+  focus: "React / Next.js / TypeScript / Frontend architecture",
   location: "Tehran, Iran",
   languages: "Persian / English",
 };
 
 export const resumeSummary =
-  "Senior Frontend Engineer with six years of experience building production web apps. At Tapsi Shop, I lead frontend architecture for the storefront, admin panel, and vendor tools. My work spans React and Next.js architecture, shared design systems, and web performance.";
+  "Frontend developer with six years of experience using React, Next.js and TypeScript. At Tapsi Shop, I work across the storefront, admin and vendor interfaces, focusing on maintainable architecture, shared components, page performance and reliable delivery with the team.";
 
 export const resumeSkills: ResumeSkillGroup[] = [
   {
-    label: "Languages",
-    items: "TypeScript, JavaScript (ES2015+), HTML5, CSS3",
+    label: "Frontend",
+    items: "TypeScript, JavaScript, React, Next.js, React Native, Vue / Nuxt, HTML, CSS",
   },
   {
-    label: "Frameworks",
-    items:
-      "React, Next.js (App Router, RSC, SSR/SSG, streaming, caching), React Native, Vue 3",
+    label: "Architecture & UI",
+    items: "Feature-Sliced Design, design tokens, Storybook, Tailwind, shadcn/ui, accessibility",
   },
   {
-    label: "Architecture",
-    items:
-      "Frontend system design, Feature-Sliced Design, Atomic Design, monorepos (Nx, Turborepo)",
+    label: "State & data",
+    items: "TanStack Query, Redux Toolkit, Zustand, Zod, REST, GraphQL, PostgreSQL, Drizzle",
   },
   {
-    label: "State & Data",
-    items:
-      "Redux Toolkit, Zustand, TanStack Query, SWR, GraphQL (Apollo), REST API design",
+    label: "Quality & delivery",
+    items: "Vitest, Jest, Testing Library, Playwright, Cypress, Docker, CI/CD, Nx / Turborepo",
   },
   {
-    label: "UI & Design Systems",
-    items:
-      "Design tokens, Storybook, Tailwind CSS, shadcn/ui, Radix UI, accessibility (WCAG 2.1 AA)",
-  },
-  {
-    label: "Performance",
-    items:
-      "Core Web Vitals, React Profiler, Lighthouse, bundle analysis, code splitting, Sharp",
-  },
-  {
-    label: "Testing & Quality",
-    items:
-      "Jest, Vitest, React Testing Library, Cypress, Playwright, error boundaries, monitoring",
-  },
-  {
-    label: "Tooling",
-    items:
-      "Git, Docker, GitLab CI/CD, Azure DevOps, Vite, Webpack, ESLint, Nx / Turborepo",
-  },
-  {
-    label: "AI Engineering",
-    items:
-      "Claude, LLM APIs in product features, and AI-assisted development",
+    label: "AI & performance",
+    items: "LLM APIs, AI-assisted workflows, Core Web Vitals, SSR/SSG, caching, bundle analysis",
   },
 ];
 
-export type ResumeRole = {
-  /** Matches `workExperience[].id`, so title/company/period are never re-typed. */
+type ResumeLink = {
+  label: string;
+  href: string;
+};
+
+type ResumeRole = {
   experienceId: number;
-  city: string;
-  /** One line under the role header describing the product and stack. */
   context: string;
+  location?: string;
+  link?: ResumeLink;
   bullets: string[];
 };
 
 export const resumeRoles: ResumeRole[] = [
   {
     experienceId: 1,
-    city: "Tehran",
-    context:
-      "E-commerce monorepo for the storefront, admin panel, and vendor tools, built with Next.js and TypeScript.",
+    context: "E-commerce storefront, admin and vendor interfaces",
+    link: { label: "tapsi.shop", href: "https://tapsi.shop/" },
     bullets: [
-      "Lead frontend architecture across three products. Introduced Feature-Sliced Design to clarify ownership of state and data, reduce dependencies between features, and help teams ship independently.",
-      "Improved Core Web Vitals and load performance by roughly 30% through route-level rendering and caching, profiling, bundle analysis, and image optimization with Sharp.",
-      "Built a shared design system with design tokens, Atomic Design, and Storybook. Feature delivery got about 20% faster, and the UI stayed consistent across the three products.",
-      "Introduced typed API contracts, lint and CI checks, error boundaries, and monitoring. Production bugs fell by about 20%. Mentor engineers through code reviews and technical sessions.",
+      "Own frontend architecture across three product interfaces, introducing Feature-Sliced Design and explicit boundaries for state ownership, data flow and feature isolation.",
+      "Improved load performance by roughly 30% through SSR/SSG, caching, bundle analysis, React profiling and image optimization with Sharp.",
+      "Built a shared, Storybook-documented design system using design tokens and Atomic Design, accelerating feature delivery by around 20% across three products.",
+      "Introduced typed API contracts, CI checks, error boundaries and production monitoring; mentored engineers through code review and technical sessions, helping reduce production bugs by roughly 20%.",
     ],
   },
   {
     experienceId: 2,
-    city: "Tehran",
-    context:
-      "Three production web apps built with React, Next.js, and TypeScript across trading, e-commerce, and internal knowledge management.",
+    context: "React, Next.js and TypeScript",
+    location: "Tehran",
     bullets: [
-      "Built the trading interface with live prices and order books. Kept state consistent and rendering responsive under frequent market updates.",
-      "Built the shared component library and implemented JWT authentication with role-based access. Improved loading on low-bandwidth connections with code splitting and SWR caching.",
+      "Built interfaces for a cryptocurrency trading platform, an e-commerce storefront and an internal knowledge management system.",
+      "Developed a real-time trading interface with live prices and order-book updates, addressing rendering throughput and state consistency for frequent data changes.",
+      "Created a shared component library, implemented JWT authentication with role-based access, and improved low-bandwidth loading with code splitting and SWR.",
     ],
   },
 ];
 
-export type ResumeProject = {
+type ResumeProject = {
   name: string;
-  /** Shown as a link when present. */
-  href?: string;
-  /** Short label for the link, e.g. a repo path. */
-  hrefLabel?: string;
+  descriptor: string;
   blurb: string;
-  stack?: string;
+  links: ResumeLink[];
 };
 
 export const resumeProjects: ResumeProject[] = [
   {
-    name: "NovaStudio",
-    href: "https://github.com/alireza-akbarzadeh/NovaStudio",
-    hrefLabel: "github.com/alireza-akbarzadeh/NovaStudio",
+    name: "Tapsi Shop",
+    descriptor: "Production e-commerce platform",
     blurb:
-      "A browser IDE with a Monaco editor, Node.js through WebContainers, GitHub clone and publish, collaborative editing with Liveblocks and Yjs, and an AI assistant that can use project files.",
-    stack: "Next.js 16, React 19, TypeScript, Convex, Clerk, Vercel AI SDK",
+      "Frontend development for the storefront, admin and vendor interfaces. Worked on application architecture, typed API integration, shared components and performance as part of the product team.",
+    links: [{ label: "Live application", href: "https://tapsi.shop/" }],
+  },
+  {
+    name: "Immanence Yoga",
+    descriptor: "Bilingual wellness platform",
+    blurb:
+      "Live English/Persian studio website with RTL layouts, a practice library, programs, live-class discovery, membership information and journal content.",
+    links: [{ label: "Live website", href: "https://immanenceyoga.ir/" }],
   },
   {
     name: "Luxe",
+    descriptor: "E-commerce application",
     blurb:
-      "A Go API and Next.js storefront and admin dashboard covering checkout, fulfillment, and returns. The frontend generates its API hooks from the backend’s OpenAPI spec.",
+      "Next.js 16, React 19 and TypeScript storefront with a separate Go, Gin, GORM and PostgreSQL API.",
+    links: [
+      { label: "Live storefront", href: "https://luxe-alirezadev95s-projects.vercel.app/" },
+      { label: "Frontend", href: "https://github.com/alireza-akbarzadeh/luxe-front" },
+      { label: "Backend", href: "https://github.com/alireza-akbarzadeh/luxe" },
+    ],
   },
   {
-    name: "Stramify",
+    name: "NovaStudio",
+    descriptor: "Collaborative browser IDE",
     blurb:
-      "A Nuxt 4 and Vue 3 streaming platform with role-based access, live chat, a custom player, and ranked recommendations. The repository records the reasons behind the architecture decisions.",
+      "Collaborative browser IDE with Monaco, WebContainers, GitHub workflows, Liveblocks/Yjs editing and AI chat grounded in project files.",
+    links: [{ label: "Repository", href: "https://github.com/alireza-akbarzadeh/NovaStudio" }],
+  },
+  {
+    name: "Relicto",
+    descriptor: "Gaming platform prototype",
+    blurb:
+      "Next.js 16 and TypeScript tournament UI for Dota 2 and CS2. Uses mock data; backend integration is in progress.",
+    links: [
+      { label: "UI demo", href: "https://relicto.vercel.app/" },
+      { label: "Repository", href: "https://github.com/alireza-akbarzadeh/Relicto" },
+    ],
   },
 ];
 
-/**
- * Filename the browser suggests when the PDF is saved.
- * Underscores rather than spaces: a recruiter's ATS upload field and half the
- * mail clients in the world still mangle spaces in filenames.
- */
 export const resumePdfPath = "/alireza-akbarzadeh-cv.pdf";

@@ -12,25 +12,21 @@ const About = () => (
   >
     <div className="grid gap-9 sm:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-20">
       <Reveal className="space-y-5 text-body-lg leading-relaxed text-body">
-        {portrait ? (
-          <div className="mb-8 overflow-hidden rounded-card border border-hairline">
-            <Image
-              src={portrait.src}
-              alt={portrait.alt}
-              width={720}
-              height={720}
-              sizes="(min-width: 1024px) 30vw, 92vw"
-              className="h-auto w-full"
-              priority={false}
-            />
-          </div>
-        ) : null}
-
-        <p>
-          I got into frontend because I liked making interfaces feel right.
-          Over time, I started caring just as much about what happens after
-          launch, when another engineer has to extend what I built.
-        </p>
+        <div className="flex items-start gap-4 sm:items-center sm:gap-6">
+          <Image
+            src={portrait.src}
+            alt={portrait.alt}
+            width={600}
+            height={600}
+            sizes="(min-width: 640px) 144px, 88px"
+            className="aspect-square size-[5.5rem] shrink-0 rounded-card border border-hairline object-cover sm:size-36"
+          />
+          <p>
+            I got into frontend because I liked making interfaces feel right.
+            Over time, I started caring just as much about what happens after
+            launch, when another engineer has to extend what I built.
+          </p>
+        </div>
         <p>
           At Tapsi Shop, three teams work on different parts of the same
           platform. Clear feature boundaries let them work in parallel, and a

@@ -22,7 +22,7 @@ export const ResumeSection = ({
   children: React.ReactNode;
   className?: string;
 }) => (
-  <section className={cn("mt-12 print:mt-6", className)}>
+  <section className={cn("mt-12 print:mt-2.5", className)}>
     <h2 className="flex items-center gap-3">
       <span
         aria-hidden="true"
@@ -34,7 +34,7 @@ export const ResumeSection = ({
       <span aria-hidden="true" className="h-px flex-1 bg-hairline" />
     </h2>
 
-    <div className="mt-5 print:mt-3">{children}</div>
+    <div className="mt-5 print:mt-1">{children}</div>
   </section>
 );
 

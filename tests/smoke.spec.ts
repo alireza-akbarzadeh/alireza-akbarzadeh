@@ -126,9 +126,7 @@ test.describe("SEO surfaces", () => {
   });
 
   test("the CV PDF is downloadable", async ({ request }) => {
-    // The file is a generated artefact of /resume (pnpm cv:pdf). If it is
-    // missing the Download button on that page is a dead link, which is the
-    // one failure a visitor would actually notice.
+    // The site's download must serve the supplied résumé as a PDF.
     const response = await request.get("/alireza-akbarzadeh-cv.pdf");
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toContain("pdf");

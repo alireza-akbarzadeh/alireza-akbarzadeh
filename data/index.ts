@@ -116,14 +116,14 @@ export const workExperience: WorkExperience[] = [
     id: 1,
     title: "Senior Frontend Engineer",
     company: "Tapsi Shop",
-    period: "Jun 2022 — Present",
+    period: "Aug 2022 — Present",
     desc: "Lead frontend architecture across the storefront, admin, and vendor panels. I introduced clear module boundaries and a shared design system in Storybook. I also set up typed API contracts, CI checks, and production error monitoring.",
   },
   {
     id: 2,
     title: "Frontend Developer",
     company: "Digialpha",
-    period: "Apr 2021 — Apr 2022",
+    period: "Jul 2021 — May 2022",
     desc: "Built three web apps with React, Next.js, and TypeScript across trading, e-commerce, and internal knowledge management. I developed the trading interface with live prices and order books, and built the component library used by all three apps.",
   },
 ];
@@ -157,17 +157,9 @@ export const socialMedia: SocialLink[] = [
   },
 ];
 
-/**
- * Portrait for the About section.
- *
- * null until a real photograph exists — About renders no image slot at all
- * rather than a placeholder. The repo previously shipped `public/profile.svg`,
- * a stock photograph of an unrelated person; on a portfolio that is worse than
- * having no photo, so the slot stays empty until it is genuinely you.
- *
- * TODO (Alireza): drop a square photo at public/portrait.jpg (1000x1000 or
- * larger, it gets resized) and set this to { src: "/portrait.jpg", alt: "..." }.
- */
-export const portrait: { src: string; alt: string } | null = null;
+export const portrait = {
+  src: "/portrait-developer.webp",
+  alt: "Alireza Akbarzadeh at his desk",
+};
 
 export const contactEmail = "work.alireza.akbarzadeh@gmail.com";

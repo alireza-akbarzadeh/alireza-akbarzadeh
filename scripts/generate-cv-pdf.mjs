@@ -1,19 +1,6 @@
 /**
- * Renders /resume to public/alireza-akbarzadeh-cv.pdf.
- *
- * Run with `pnpm cv:pdf` after changing anything in data/resume.ts.
- *
- * Why a script and not a build step: generating this needs a real browser, and
- * putting a Chromium download inside `next build` would add ~40s and ~150MB to
- * every deploy to produce a file that changes a few times a year. It is a
- * release artefact, not a build output.
- *
- * Why generated from the page rather than authored separately: a hand-made PDF
- * is a second copy of the content, and second copies drift. This one is the
- * page, printed — if the page is right, the PDF is right.
- *
- * Playwright is already a devDependency for the smoke suite, so this adds no
- * new tooling.
+ * Renders a local PDF of /resume for print layout checks.
+ * The site serves Alireza's supplied CV from public/.
  */
 import { spawn } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -24,7 +11,7 @@ import { chromium } from "@playwright/test";
 
 const PORT = Number(process.env.CV_PORT ?? 3410);
 const ORIGIN = `http://127.0.0.1:${PORT}`;
-const OUTPUT = "public/alireza-akbarzadeh-cv.pdf";
+const OUTPUT = "out/alireza-akbarzadeh-print-preview.pdf";
 const nextBin = createRequire(import.meta.url).resolve("next/dist/bin/next");
 
 /** Poll until the server answers, rather than guessing at a sleep duration. */
@@ -83,7 +70,7 @@ try {
     margin: { top: "0", right: "0", bottom: "0", left: "0" },
   });
 
-  await mkdir("public", { recursive: true });
+  await mkdir("out", { recursive: true });
   await writeFile(OUTPUT, pdf);
 
   console.log(`Wrote ${OUTPUT} (${(pdf.length / 1024).toFixed(0)} KB)`);
