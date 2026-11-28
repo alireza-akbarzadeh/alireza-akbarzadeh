@@ -31,10 +31,16 @@ export const Section = ({
   children,
   className,
 }: SectionProps) => (
-  <section id={id} className={cn("scroll-mt-24 py-24 md:py-32", className)}>
+  <section
+    id={id}
+    className={cn(
+      "scroll-mt-20 py-16 sm:scroll-mt-24 sm:py-24 md:py-32",
+      className,
+    )}
+  >
     <SectionHeader eyebrow={eyebrow} title={title} lede={lede} />
 
-    <div className="mt-12 md:mt-16">{children}</div>
+    <div className="mt-9 sm:mt-12 md:mt-16">{children}</div>
   </section>
 );
 

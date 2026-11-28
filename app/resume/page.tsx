@@ -28,8 +28,9 @@ import ResumeSection from "@/components/resume/ResumeSection";
 import SkillGroups from "@/components/resume/SkillGroups";
 
 export const metadata: Metadata = {
-  title: "CV — Alireza Akbarzadeh",
-  description: resumeSummary.slice(0, 155),
+  title: "Résumé | Alireza Akbarzadeh",
+  description:
+    "Alireza Akbarzadeh’s frontend experience, technical skills, and selected projects, with a downloadable résumé.",
   alternates: { canonical: "/resume" },
   // A CV competes with the homepage for the same queries while saying less, so
   // it stays out of the index — but the links on it should still be followed.
@@ -91,7 +92,7 @@ export default function ResumePage() {
 
       <main
         id="main"
-        className="mx-auto max-w-3xl px-5 pb-24 pt-32 sm:px-8 print:max-w-none print:px-0 print:pb-0 print:pt-0"
+        className="page-gutters mx-auto max-w-3xl pb-20 pt-[calc(6rem+env(safe-area-inset-top))] sm:pb-24 sm:pt-32 print:max-w-none print:px-0 print:pb-0 print:pt-0"
       >
         <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
           <Link
@@ -194,11 +195,11 @@ export default function ResumePage() {
             </p>
           </ResumeSection>
 
-          <ResumeSection title="Core technical skills">
+          <ResumeSection title="Technical skills">
             <SkillGroups groups={resumeSkills} />
           </ResumeSection>
 
-          <ResumeSection title="Professional experience">
+          <ResumeSection title="Experience">
             {/* A rail down the left turns two separate role blocks into one
                 career line, and gives the dates something to hang off. It is
                 drawn on the <ol> rather than per item so it runs continuously
@@ -306,12 +307,12 @@ export default function ResumePage() {
             </ol>
 
             <p className="mt-5 text-body-sm text-mute print:mt-3 print:text-[8.5pt]">
-              Full case studies at{" "}
+              Read the case studies at{" "}
               <a
-                href={`${siteUrl}/work`}
+                href={new URL("/#projects", siteUrl).href}
                 className="rounded-button text-body underline decoration-hairline underline-offset-4 transition-colors hover:text-accent-brand focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-brand print:no-underline print:text-mute"
               >
-                {bareHost(siteUrl)}/work
+                {bareHost(new URL("/#projects", siteUrl).href)}
               </a>
             </p>
           </ResumeSection>

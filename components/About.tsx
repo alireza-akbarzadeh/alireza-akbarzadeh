@@ -5,8 +5,12 @@ import Reveal from "./ui/Reveal";
 import Section from "./ui/Section";
 
 const About = () => (
-  <Section id="about" eyebrow="About" title="How I think about frontend">
-    <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-20">
+  <Section
+    id="about"
+    eyebrow="About"
+    title="How I think about building frontends"
+  >
+    <div className="grid gap-9 sm:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-20">
       <Reveal className="space-y-5 text-body-lg leading-relaxed text-body">
         {portrait ? (
           <div className="mb-8 overflow-hidden rounded-card border border-hairline">
@@ -23,21 +27,20 @@ const About = () => (
         ) : null}
 
         <p>
-          I started where most people do — making screens look right. Six years
-          in, the part that decides whether a product survives is rarely the
-          screen. It&apos;s whether the next engineer can add a feature without
-          breaking three others.
+          I got into frontend because I liked making interfaces feel right.
+          Over time, I started caring just as much about what happens after
+          launch, when another engineer has to extend what I built.
         </p>
         <p>
-          So that&apos;s where I work now: module boundaries, state ownership,
-          rendering strategy, and the standards that hold a codebase together as
-          the team grows. Currently doing that across a storefront, an admin
-          panel and a vendor panel at Tapsi Shop.
+          At Tapsi Shop, three teams work on different parts of the same
+          platform. Clear feature boundaries let them work in parallel, and a
+          shared design system gives them a common starting point for new
+          screens.
         </p>
         <p>
-          Outside work I build things that push further than a job usually lets
-          you — an in-browser IDE running real Node, a streaming platform where
-          every architectural decision is written down as an ADR.
+          Side projects give me room to try different approaches. NovaStudio
+          runs Node.js in the browser, and Stramify records its architecture
+          decisions so I can revisit the reasoning later.
         </p>
       </Reveal>
 
@@ -58,7 +61,7 @@ const About = () => (
             </span>
             <div>
               <h3 className="text-heading-md text-ink">{principle.title}</h3>
-              <p className="mt-2 text-body-md leading-relaxed text-body">
+              <p className="mt-2 text-body-lg leading-relaxed text-body sm:text-body-md">
                 {principle.body}
               </p>
             </div>

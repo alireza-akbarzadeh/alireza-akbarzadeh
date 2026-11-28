@@ -26,10 +26,10 @@ export default function GlobalError({
         }}
       >
         <h1 style={{ fontSize: "1.75rem", margin: 0 }}>
-          Something went badly wrong.
+          The portfolio couldn&apos;t load
         </h1>
         <p style={{ color: "#BEC1DD", margin: 0 }}>
-          The application failed to load. Reloading usually fixes it.
+          Please try loading the site again.
         </p>
         <button
           onClick={reset}
@@ -42,7 +42,7 @@ export default function GlobalError({
             cursor: "pointer",
           }}
         >
-          Reload
+          Try again
         </button>
       </body>
     </html>

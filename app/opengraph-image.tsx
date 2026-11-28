@@ -47,8 +47,7 @@ export default function OpengraphImage() {
             Alireza Akbarzadeh
           </div>
           <div style={{ fontSize: 34, color: "#a1a1a1", maxWidth: 900 }}>
-            Frontend architecture, design systems and performance — React,
-            Next.js, TypeScript.
+            I make complex frontends easier to change.
           </div>
         </div>
 

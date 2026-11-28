@@ -17,6 +17,7 @@
  */
 import { spawn } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { setTimeout as delay } from "node:timers/promises";
 
 import { chromium } from "@playwright/test";
@@ -24,6 +25,7 @@ import { chromium } from "@playwright/test";
 const PORT = Number(process.env.CV_PORT ?? 3410);
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 const OUTPUT = "public/alireza-akbarzadeh-cv.pdf";
+const nextBin = createRequire(import.meta.url).resolve("next/dist/bin/next");
 
 /** Poll until the server answers, rather than guessing at a sleep duration. */
 async function waitForServer(url, timeoutMs = 90_000) {
@@ -41,8 +43,8 @@ async function waitForServer(url, timeoutMs = 90_000) {
 }
 
 const server = spawn(
-  "npx",
-  ["next", "start", "-p", String(PORT), "-H", "127.0.0.1"],
+  process.execPath,
+  [nextBin, "start", "-p", String(PORT), "-H", "127.0.0.1"],
   { stdio: "ignore" }
 );
 

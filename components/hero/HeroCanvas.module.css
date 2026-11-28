@@ -8,7 +8,7 @@
   isolation: isolate;
   display: grid;
   width: 100%;
-  height: clamp(11rem, 55vw, 20rem);
+  height: clamp(10.5rem, 48vw, 20rem);
   place-items: center;
 }
 
@@ -74,7 +74,7 @@
 .stack {
   --layer-depth: clamp(13px, 4vw, 31px);
   position: relative;
-  width: min(55%, 18rem);
+  width: min(50%, 18rem);
   aspect-ratio: 1.29;
   transform: rotateX(53deg) rotateZ(-35deg);
   transform-style: preserve-3d;

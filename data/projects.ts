@@ -80,14 +80,14 @@ export const projects: Project[] = [
   {
     slug: "tapsi-shop",
     title: "Tapsi Shop",
-    tagline: "Three products, one frontend, three teams shipping in parallel",
+    tagline: "How three frontend teams ship independently",
     summary:
-      "Q-commerce platform with storefront, admin and vendor panels. I own the frontend architecture: a Feature-Sliced Design module structure with explicit state and data-flow boundaries, a shared design system, and a caching strategy that cut load time by roughly 30%.",
+      "I lead frontend architecture for Tapsi Shop’s storefront, admin, and vendor panels. A shared design system and clearer feature boundaries help the teams ship in parallel.",
     year: "2022 — Present",
-    role: "Senior Frontend Engineer · frontend architecture owner",
+    role: "Senior Frontend Engineer",
     status: "Live",
     context:
-      "A Q-commerce platform with a customer storefront, an internal admin panel and a vendor panel — built in a Next.js and TypeScript monorepo. As it grew, every team was reaching into everyone else's code.",
+      "Tapsi Shop’s storefront, admin panel, and vendor panel live in one Next.js and TypeScript monorepo. As the platform grew, the teams began depending on one another’s feature code. We needed a way to share the UI while giving each team clear ownership.",
     stack: ["Next.js", "TypeScript", "Monorepo", "Storybook"],
     stackDetail: [
       {
@@ -113,7 +113,7 @@ export const projects: Project[] = [
         ],
       },
     ],
-    links: [{ label: "tapsi.shop", href: "https://tapsi.shop" }],
+    links: [{ label: "Visit Tapsi Shop", href: "https://tapsi.shop" }],
     // TODO (Alireza): check this against the real repo before it goes live.
     // It is written from the Approach/Trade-offs copy above plus Feature-Sliced
     // Design's own canonical layer names — nothing here was inferred about your
@@ -123,17 +123,17 @@ export const projects: Project[] = [
       surfaces: [
         { name: "Storefront", note: "Customer-facing commerce" },
         { name: "Admin", note: "Internal operations" },
-        { name: "Vendor", note: "Seller-side management" },
+        { name: "Vendor", note: "Tools for sellers" },
       ],
       layers: [
         {
           name: "Design system",
-          note: "Design tokens and an Atomic Design component layer, documented in Storybook — the layer that stopped the three panels drifting apart.",
+          note: "Shared tokens and components, documented in Storybook.",
           shared: true,
         },
         {
           name: "Pages",
-          note: "Route entries. Rendering strategy chosen per route rather than by default.",
+          note: "Route entry points with rendering and caching chosen per route.",
         },
         {
           name: "Widgets",
@@ -141,7 +141,7 @@ export const projects: Project[] = [
         },
         {
           name: "Features",
-          note: "User-facing actions. Isolated, so parallel work stops colliding.",
+          note: "Isolated user actions that teams can change independently.",
         },
         {
           name: "Entities",
@@ -149,32 +149,32 @@ export const projects: Project[] = [
         },
         {
           name: "Shared",
-          note: "Typed API contracts, utilities, primitives. No upward imports.",
+          note: "Typed API contracts, utilities, and UI primitives.",
         },
       ],
       footnote:
-        "Feature-Sliced Design: a layer may import from layers below it, never above. That single rule is what makes the blast radius of a change predictable.",
+        "In Feature-Sliced Design, layers import from the layers below them. This makes it easier to see which parts of the app might be affected by a change.",
     },
     sections: [
       {
         id: 1,
         label: "Problem",
-        body: "Features were coupled across surfaces: shared state with no clear owner, data fetching wherever it was convenient, and UI drifting apart between the three panels. Parallel work meant merge pain, and small changes carried unpredictable blast radius.",
+        body: "Features relied on state with no clear owner. Data fetching lived in different places across the apps, and the panels were starting to look and behave differently. Small changes could affect another team’s work, which made parallel releases harder.",
       },
       {
         id: 2,
         label: "Approach",
-        body: "Restructured the frontend on Feature-Sliced Design with explicit module boundaries for state ownership, data flow and feature isolation. Rendering strategy became deliberate — SSR/SSG and caching chosen per route rather than by default — and the shared UI moved to a Storybook-documented design system built on design tokens and Atomic Design.",
+        body: "I introduced Feature-Sliced Design so each feature had clear boundaries for its state and data. We chose server rendering, static generation, and caching per route. The three panels now share design tokens and a component library documented in Storybook.",
       },
       {
         id: 3,
         label: "Trade-offs",
-        body: "Feature-Sliced Design adds ceremony: a trivial feature touches more files, and the layering has to be taught before it pays off. We accepted that cost because the alternative — implicit boundaries — was already charging us more, in review time and in regressions.",
+        body: "The new structure adds files and takes time to learn. We accepted that cost because explicit boundaries make reviews easier and give teams a clearer view of what they might affect before they change it.",
       },
       {
         id: 4,
         label: "Result",
-        body: "Roughly 30% better Core Web Vitals and load performance, feature delivery around 20% faster, production bugs down about 20%, and UI drift between the panels stopped.",
+        body: "Core Web Vitals and load performance improved by roughly 30%. Feature delivery got about 20% faster, production bugs fell by about 20%, and the three panels stayed consistent as they evolved.",
       },
     ],
   },
@@ -182,14 +182,14 @@ export const projects: Project[] = [
   {
     slug: "luxe",
     title: "Luxe",
-    tagline: "A domain-driven Go backend, and a frontend whose API types can't drift from it",
+    tagline: "A storefront and a Go API that share one contract",
     summary:
-      "A full-stack e-commerce platform: a Go/Gin backend running catalog, cart, checkout, fulfillment and returns behind a generic DB-driven workflow engine, and a Next.js storefront + admin dashboard whose entire API layer is generated from the backend's own OpenAPI spec.",
+      "A Next.js storefront and admin dashboard backed by a Go API. The platform covers catalog, checkout, fulfillment, and returns, with typed frontend hooks generated from OpenAPI.",
     year: "2026",
     role: "Solo — full-stack",
     status: "In development",
     context:
-      "An e-commerce platform built as two repositories — a Go API (luxe) and a Next.js storefront/admin (luxe-front) — covering the full commerce lifecycle: catalog and search, cart, multi-method checkout, order fulfillment, returns, and an admin surface for running all of it, rather than just the customer-facing half.",
+      "I built Luxe in two repositories, with a Go API and a Next.js app for customers and store operators. It covers search, checkout with multiple payment methods, fulfillment, and returns. I focused on keeping the frontend and backend in step as those flows evolve.",
     stack: ["Go", "Gin", "Next.js 16", "PostgreSQL", "Stripe"],
     stackDetail: [
       {
@@ -230,11 +230,11 @@ export const projects: Project[] = [
     ],
     links: [
       {
-        label: "github.com/luxe (backend)",
+        label: "Go backend on GitHub",
         href: "https://github.com/alireza-akbarzadeh/luxe",
       },
       {
-        label: "github.com/luxe-front",
+        label: "Next.js frontend on GitHub",
         href: "https://github.com/alireza-akbarzadeh/luxe-front",
       },
     ],
@@ -242,22 +242,22 @@ export const projects: Project[] = [
       {
         id: 1,
         label: "Problem",
-        body: "A real store needs more than a product list and a buy button: stock has to stay correct through checkout, payments have to support more than one path, fulfillment and returns are their own workflows, and someone running the store needs an admin surface for all of it. Layer a frontend on top and there's a second problem — keeping its API types honest as the backend's contract keeps changing underneath it.",
+        body: "Checkout has to keep inventory and payment state consistent, and store operators need controls for what happens after the sale. Changes to the Go API also needed to reach the TypeScript client reliably.",
       },
       {
         id: 2,
         label: "Approach",
-        body: "The backend is Go and Gin, layered so HTTP handlers bind and validate a request, hand off to a per-domain application layer, and land on domain rules sitting over GORM/pgx repositories. Checkout, payment and stock-decrement paths run inside database transactions; slower work — order and shipment processing, transactional email — goes through an Asynq queue backed by Redis, falling back to an in-memory worker when Redis isn't configured, so the same code path runs in local dev without extra infrastructure. On the frontend, REST types and query hooks aren't hand-written: the backend's Swagger annotations produce an OpenAPI 3 spec, and Orval generates typed TanStack Query hooks straight from it into `src/services/` — editing a generated file is treated as a bug, not a shortcut.",
+        body: "Gin handlers validate requests and pass them to domain services. Database transactions group checkout, payment, and inventory writes. Redis-backed Asynq handles background work such as shipments and email, with an in-memory worker for local development. Orval generates TanStack Query hooks from the backend’s OpenAPI spec.",
       },
       {
         id: 3,
         label: "Decisions",
-        body: "The deliberate architectural bet is the workflow engine: order, product, shipment, return, coupon, brand, category, collection and user lifecycles all run on one generic, database-driven state machine — states, transitions, guards and hooks stored as data — instead of nine separate hardcoded status enums scattered through the codebase. Every admin screen that touches a lifecycle gets the same transitions editor rather than a bare status dropdown, so adding a new stateful entity means writing a definition, not a parallel set of if/else branches.",
+        body: "I built one database-driven workflow engine for orders, products, shipments, returns, coupons, and other entities. States, transitions, guards, and hooks live in definitions. The admin panel uses the same transition editor across workflows.",
       },
       {
         id: 4,
         label: "Trade-offs",
-        body: "The admin and storefront are explicit in their own docs about what's real versus stubbed, rather than presenting a finished surface: gift cards exist as UI with no backend entity behind them yet, social login shows a \"coming soon\" toast, and a handful of admin routes are roadmap placeholders rather than wired pages. The trade-off was deliberate — ship the core buy flow (catalog through checkout through fulfillment through returns) completely, and leave the remaining surface visibly unfinished instead of quietly half-working.",
+        body: "I finished the flows from catalog through fulfillment and returns first. The storefront and admin docs mark gift cards, social sign-in, and a few admin routes as work still in progress.",
       },
       // TODO (Alireza): a few things only you can fill in before this goes live —
       // (1) why you built this one (portfolio depth piece vs. a specific business
@@ -273,14 +273,14 @@ export const projects: Project[] = [
   {
     slug: "nexora",
     title: "Nexora",
-    tagline: "A spot-trading terminal where the API keys never touch the client",
+    tagline: "Live market data with exchange keys kept on the server",
     summary:
-      "A full-stack crypto trading platform: users connect exchange accounts, watch live order books over Binance WebSocket streams, and place spot orders. Credentials are encrypted at rest and every exchange call runs server-side.",
+      "A spot-trading app that connects to users’ exchange accounts and streams live order books. The server handles authenticated actions and stores encrypted credentials.",
     year: "2025",
     role: "Solo — full-stack",
     status: "Live",
     context:
-      "A Binance-inspired trading platform that connects a user's own exchange account, streams live market data, and executes spot trades. The interesting constraint is not the UI — it's that the application handles credentials which, if leaked, cost the user real money.",
+      "Nexora connects to a user’s exchange account, streams market data, and places spot trades. I designed it so the browser can handle live market data while the server keeps the user’s exchange credentials.",
     stack: ["Next.js 16", "React 19", "CCXT", "Postgres", "WebSockets"],
     stackDetail: [
       {
@@ -311,7 +311,7 @@ export const projects: Project[] = [
     ],
     links: [
       {
-        label: "github.com/Nexora",
+        label: "Nexora on GitHub",
         href: "https://github.com/alireza-akbarzadeh/Nexora",
       },
     ],
@@ -319,17 +319,17 @@ export const projects: Project[] = [
       {
         id: 1,
         label: "Problem",
-        body: "A trading client has to hold exchange API credentials to be useful at all. Do that naively — keys in the browser, calls straight from the client to the exchange — and any XSS, any leaked bundle, any malicious dependency drains a real account. The security model has to be decided before the first order form gets built.",
+        body: "Balances and orders need a user’s exchange credentials. The ticker and order book use public data and need frequent updates. The app had to support both without exposing credentials to the browser.",
       },
       {
         id: 2,
         label: "Approach",
-        body: "Credentials are encrypted at rest with AES-256-GCM and stored in PostgreSQL; the plaintext key never leaves the server. Every exchange interaction goes through CCXT on the server side, so the browser talks only to this application's own API and never directly to the exchange. Market data — which needs no authentication — streams straight to the client over Binance WebSockets, keeping the live ticker and order book fast without widening the trust boundary.",
+        body: "The server encrypts credentials with AES-256-GCM and stores them in PostgreSQL. CCXT handles authenticated exchange requests on the server. The browser gets public prices and order-book updates directly from Binance WebSockets.",
       },
       {
         id: 3,
         label: "Decisions",
-        body: "Splitting the data path in two was the central call: authenticated actions (balances, orders) route through the server where the keys live, while public market data streams directly to the browser. That keeps the hot path — price and order-book updates — off the server entirely, and confines the security-sensitive surface to a small, auditable set of routes.",
+        body: "I separated the public market feed from account actions. That keeps high-frequency updates off the app server and limits credential handling to the routes for balances and orders.",
       },
       // TODO (Alireza): add a Result section once there is something measured —
       // e.g. WebSocket reconnect behaviour under network loss, p95 order latency,
@@ -340,14 +340,14 @@ export const projects: Project[] = [
   {
     slug: "novastudio",
     title: "NovaStudio",
-    tagline: "A browser IDE that runs real Node, with the team in the same file",
+    tagline: "A browser IDE with a real Node.js runtime",
     summary:
-      "An AI-native collaborative IDE that runs in the browser — a Monaco workspace executing real Node via WebContainers, a full git loop with GitHub clone and publish, live multiplayer editing over CRDTs, and AI chat grounded in the open files and project tree.",
+      "A shared Monaco workspace for editing, running Node.js, and working with GitHub. Teammates can edit the same file, and the AI assistant can work with the project’s files.",
     year: "2025",
     role: "Solo — full-stack",
     status: "In development",
     context:
-      "Development normally means juggling an editor, a terminal, a git client and an AI chat window, with the AI having no idea what any of the others are doing. NovaStudio puts all four in one browser tab and — the part that matters — gives the AI the same view of the project that the developer has.",
+      "I built NovaStudio to bring the editor, terminal, Git workflow, and AI chat into one tab. The assistant can use the project tree and open files, so the conversation can start from the code already in the workspace.",
     stack: ["Next.js 16", "React 19", "WebContainers", "Yjs", "Convex"],
     stackDetail: [
       {
@@ -375,7 +375,7 @@ export const projects: Project[] = [
     ],
     links: [
       {
-        label: "github.com/NovaStudio",
+        label: "NovaStudio on GitHub",
         href: "https://github.com/alireza-akbarzadeh/NovaStudio",
       },
     ],
@@ -383,17 +383,17 @@ export const projects: Project[] = [
       {
         id: 1,
         label: "Problem",
-        body: "An in-browser editor is easy. An in-browser editor where code actually executes, several people edit the same file at once without clobbering each other, and an assistant can answer questions about the project rather than about a pasted snippet — those are three separate hard problems that have to coexist in one runtime.",
+        body: "The workspace needs to run code, merge edits from several people, and give the assistant enough context to help. Those three pieces have to work together while the user stays in the same editor.",
       },
       {
         id: 2,
         label: "Approach",
-        body: "WebContainers provide a real Node runtime in the browser, so the terminal and package installs are genuine rather than simulated. Concurrent editing runs on Yjs CRDTs via Liveblocks, which resolves conflicting edits without a central lock. The AI layer is wired to the open files and the project tree, so its context is the workspace itself rather than whatever the user remembered to paste.",
+        body: "WebContainers run Node.js and package installs in the browser. Liveblocks and Yjs merge concurrent edits. The assistant uses the open files and project tree for context.",
       },
       {
         id: 3,
         label: "Decisions",
-        body: "The codebase is organised by domain — `src/features/*` for workspace, projects and GitHub integration — rather than by technical layer. With four subsystems this size, grouping by feature keeps each one's state, UI and server calls in one place; grouping by layer would have scattered every feature across four directories and made the boundaries impossible to enforce.",
+        body: "I grouped the code by feature, with separate areas for the workspace, projects, and GitHub integration. Each feature keeps its UI, state, and server calls together so changes are easier to trace.",
       },
       // TODO (Alireza): a Trade-offs section would strengthen this a lot.
       // Candidates you actually hit: WebContainers' browser/COOP-COEP constraints,
@@ -405,14 +405,14 @@ export const projects: Project[] = [
   {
     slug: "notely",
     title: "Notely",
-    tagline: "Realtime sync, and an honest note about where it stops scaling",
+    tagline: "How shared notes stay in sync across tabs",
     summary:
-      "A collaborative notes workspace with spaces, tags, shared checklists and email-based sharing — synced across devices in realtime over authenticated Server-Sent Events, with the scaling limit of that choice written down rather than hidden.",
+      "A notes workspace with shared checklists, tags, and email invitations. Server-Sent Events keep open tabs and devices up to date.",
     year: "2025",
     role: "Solo — full-stack",
     status: "Live",
     context:
-      "A notes workspace that syncs across devices in realtime: spaces, notes, tags, favourites, a Today view, shared checklists, attachments and email-based sharing with an invite accept/decline flow.",
+      "Notely organizes notes, favorites, attachments, and checklists into spaces. People can invite collaborators by email, and changes appear across open tabs and devices.",
     stack: ["Next.js 16", "React 19", "SSE", "Postgres", "Drizzle"],
     stackDetail: [
       {
@@ -444,7 +444,7 @@ export const projects: Project[] = [
     ],
     links: [
       {
-        label: "github.com/notely",
+        label: "Notely on GitHub",
         href: "https://github.com/alireza-akbarzadeh/notely",
       },
     ],
@@ -452,17 +452,17 @@ export const projects: Project[] = [
       {
         id: 1,
         label: "Problem",
-        body: "Multi-device sync means a change made in one tab has to appear in every other open tab, belonging to every user with access, without the originating tab reacting to its own echo — and without opening a realtime channel that any unauthenticated client can subscribe to.",
+        body: "An edit should reach everyone with access while the tab that made it can move on. The event stream also has to check who is allowed to receive a workspace’s updates.",
       },
       {
         id: 2,
         label: "Approach",
-        body: "Mutations publish typed events to an in-process hub, and subscribed clients receive them over authenticated Server-Sent Events. Each browser tab identifies itself with an `x-client-id` header, which lets the hub filter a tab's own echoes back out. SSE rather than WebSockets because the traffic is genuinely one-directional — the server pushes, the client mutates over ordinary HTTP — and SSE costs far less to operate at that shape.",
+        body: "Mutations send typed events to an in-process hub, which streams them to authorized tabs over Server-Sent Events. Each tab identifies itself with an x-client-id header so the hub can skip sending the same event back to the tab that made the change.",
       },
       {
         id: 3,
         label: "Trade-offs",
-        body: "The in-process hub is correct for a single instance and wrong the moment there are two: events published on one instance never reach clients subscribed to another. That limit is documented in the repository rather than discovered in production — scaling out means moving the hub to Redis or a dedicated service such as PartyKit. Building the simple version first, with the failure mode written down, was the deliberate choice.",
+        body: "The hub runs inside one server process. A second instance would miss events published by the first, so scaling further would require Redis or a service such as PartyKit. I documented that limit alongside the implementation.",
       },
     ],
   },
@@ -470,14 +470,14 @@ export const projects: Project[] = [
   {
     slug: "stramify",
     title: "Stramify",
-    tagline: "A streaming platform where every decision is written down",
+    tagline: "A streaming platform with a record of its design decisions",
     summary:
-      "A Twitch/YouTube-style streaming platform built architecture-first in Nuxt 4 — session auth, chat, a custom-skinned player and recommendation feeds — with every architectural decision recorded as an ADR, including the ones that were rejected.",
+      "A Nuxt 4 streaming platform with live chat, a custom player, and recommendation feeds. Its architecture decision records explain what I chose and why.",
     year: "2025",
     role: "Solo — full-stack",
     status: "Live",
     context:
-      "An open-source alternative to commercial streaming platforms, built full-stack on Nuxt 4. The point of the project was less the feature set than the discipline: making architectural decisions explicitly, and recording the reasoning where the next person can read it.",
+      "I built Stramify as an open-source video platform and kept a record of the decisions along the way. The notes explain how the project got to its current shape and help me reevaluate a choice as requirements change.",
     stack: ["Nuxt 4", "Vue 3", "Postgres", "Drizzle", "Playwright"],
     stackDetail: [
       {
@@ -495,7 +495,7 @@ export const projects: Project[] = [
     ],
     links: [
       {
-        label: "stramify.vercel.app",
+        label: "Visit Stramify",
         href: "https://stramify.vercel.app",
       },
     ],
@@ -503,17 +503,17 @@ export const projects: Project[] = [
       {
         id: 1,
         label: "Problem",
-        body: "Solo projects accumulate undocumented decisions. Six months later the reasoning is gone, and the only way to find out why something was built a particular way is to change it and see what breaks.",
+        body: "When a solo project grows, it’s easy to remember what a piece of code does and forget why it ended up that way. I wanted that reasoning available as the player, chat, and recommendations evolved.",
       },
       {
         id: 2,
         label: "Approach",
-        body: "Architecture decisions live in `docs/DECISIONS.md` as numbered ADRs, each recording the context, the options considered, the choice and the consequences — including options that were rejected and why. ADR-025, for example, covers consolidating on pnpm as the sole package manager, with the remaining migration steps tracked separately in `docs/PROGRESS.md`.",
+        body: "The repository records each architecture decision with its context, options, and consequences. One entry explains why I standardized on pnpm, while the progress log tracks the remaining migration work.",
       },
       {
         id: 3,
         label: "Decisions",
-        body: "Testing was split deliberately rather than defaulting to one tool: Vitest for unit-level logic where feedback needs to be immediate, Playwright for the end-to-end paths where the value is confidence that a real browser can complete a real flow.",
+        body: "I use Vitest for fast feedback on individual pieces of logic and Playwright to verify complete flows in a real browser. Each tool covers the kind of failure it is best at catching.",
       },
       // TODO (Alireza): worth adding a Trade-offs entry on the cost of the ADR
       // discipline itself — it slows the first version down measurably, and the
@@ -524,14 +524,14 @@ export const projects: Project[] = [
   {
     slug: "react-launchpad",
     title: "react-launchpad",
-    tagline: "The defaults I reach for, with the reasoning attached",
+    tagline: "A React starter with documented defaults",
     summary:
-      "An opinionated React starter kit — the tooling, hooks and conventions I start a new project with, each choice documented rather than assumed. Used by other developers as a project baseline.",
+      "A React and TypeScript starter with testing, Storybook, commit checks, and reusable hooks. The docs explain why each default is there and how to swap it out.",
     year: "2024",
     role: "Solo — author and maintainer",
     status: "Live",
     context:
-      "Every new React project starts with the same two days of setup: build tooling, linting, formatting, test infrastructure, commit hooks, a component library, a handful of hooks you always end up writing. This is that setup, done once, with the reasoning for each default written down.",
+      "I put the setup I repeat on React projects in one place, including build tooling, formatting, tests, commit hooks, and common utilities. A new app starts with working defaults and enough context to adapt them.",
     stack: ["React", "TypeScript", "Vite", "Vitest"],
     stackDetail: [
       {
@@ -566,7 +566,7 @@ export const projects: Project[] = [
     ],
     links: [
       {
-        label: "github.com/react-launchpad",
+        label: "react-launchpad on GitHub",
         href: "https://github.com/alireza-akbarzadeh/react-launchpad",
       },
     ],
@@ -574,17 +574,17 @@ export const projects: Project[] = [
       {
         id: 1,
         label: "Problem",
-        body: "Starter kits are usually either too thin to save real time or so opinionated that removing what you don't want costs more than starting from scratch. The useful middle is a small set of defaults that are genuinely defensible, with the reasoning visible so anyone can disagree with a specific one and swap it.",
+        body: "A starter should save setup time and be easy to change as the project grows. I kept the defaults small so developers can see which decisions they’re inheriting.",
       },
       {
         id: 2,
         label: "Approach",
-        body: "The kit ships the decisions rather than just the dependencies: MSW-backed test infrastructure so tests never hit a real network, Storybook for developing components in isolation, and Husky with commitlint so the mistakes that would otherwise reach review get caught at commit time. Alongside the tooling are the hooks that get rewritten on every project — `useIntersectionObserver`, `useLocalStorage`, `useScroll` — implemented once.",
+        body: "MSW makes tests independent of the network, and Storybook gives components a place to develop in isolation. The starter includes reusable hooks for viewport observation, local storage, and scroll position.",
       },
       {
         id: 3,
         label: "Decisions",
-        body: "Enforcement is pushed as early in the loop as it will go. Lint, format and commit-message checks run as git hooks rather than only in CI, on the principle that the cheapest place to catch a mistake is before it becomes a commit — the same standard-over-heroics argument that shows up in the production work.",
+        body: "Husky runs linting and formatting checks close to each change, and commitlint checks commit messages. That gives developers feedback before a reviewer sees the pull request.",
       },
     ],
   },

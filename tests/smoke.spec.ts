@@ -75,7 +75,7 @@ test.describe("theme", () => {
     await page.getByRole("button", { name: /switch to light theme/i }).click();
 
     const background = await page.evaluate(
-      () => getComputedStyle(document.body).backgroundColor
+      () => getComputedStyle(document.body).backgroundColor,
     );
     // Guards the specific regression where the class flips but the token layer
     // does not follow.
@@ -120,7 +120,7 @@ test.describe("SEO surfaces", () => {
     const body = await response.text();
     for (const project of projects) {
       expect(body, `sitemap missing ${project.slug}`).toContain(
-        `/work/${project.slug}`
+        `/work/${project.slug}`,
       );
     }
   });
@@ -147,10 +147,61 @@ test.describe("SEO surfaces", () => {
   test("each project has its own social card", async ({ request }) => {
     for (const project of projects) {
       const response = await request.get(
-        `/work/${project.slug}/opengraph-image`
+        `/work/${project.slug}/opengraph-image`,
       );
       expect(response.status(), `og image for ${project.slug}`).toBe(200);
       expect(response.headers()["content-type"]).toContain("image/png");
     }
   });
+});
+
+test("the home page stays within the viewport at the pointer edge", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const hasFinePointer = await page.evaluate(
+    () => matchMedia("(hover: hover) and (pointer: fine)").matches,
+  );
+  if (hasFinePointer) {
+    const width = await page.evaluate(
+      () => document.documentElement.clientWidth,
+    );
+    await page.locator('[data-visible="false"]').waitFor({ state: "attached" });
+    await page.mouse.move(width - 1, 300);
+    const bubble = page.locator(
+      '[data-visible="true"][data-flip-x="true"] > span',
+    );
+    await expect(bubble).toBeVisible();
+    await expect.poll(async () => {
+      const box = await bubble.boundingBox();
+      return Boolean(box && box.x >= 0 && box.x + box.width <= width);
+    }).toBe(true);
+  }
+
+  const widths = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(widths.scrollWidth).toBe(widths.viewportWidth);
+});
+
+test("mobile navigation opens the résumé and the case study index jumps to a section", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "The mobile navigation is hidden on desktop.");
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const menu = page.getByRole("navigation", { name: "Mobile navigation" });
+  await expect(menu).toBeVisible();
+  await menu.getByRole("link", { name: "Résumé" }).click();
+  await expect(page).toHaveURL(/\/resume$/);
+  await expect(page.getByRole("link", { name: "Download PDF" })).toBeVisible();
+
+  await page.goto("/work/tapsi-shop");
+  const index = page.locator("details");
+  await index.locator("summary").click();
+  await index.getByRole("link", { name: "System architecture" }).click();
+  await expect(page).toHaveURL(/#project-architecture$/);
+  await expect(index).not.toHaveAttribute("open", "");
 });

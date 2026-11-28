@@ -74,13 +74,13 @@ const ProjectRow = ({
       onPointerMove={onPointerMove}
       onPointerLeave={reset}
       data-cursor="Read case study"
-      className={`group relative isolate overflow-hidden border-b border-hairline ${styles.row}`}
+      className={`group relative isolate overflow-hidden rounded-panel border border-hairline bg-canvas-elevated md:rounded-none md:border-0 md:border-b md:bg-transparent ${styles.row}`}
     >
       <span ref={light} aria-hidden="true" className={styles.light} />
 
       <Link
         href={`/work/${project.slug}`}
-        className="relative grid gap-x-8 gap-y-5 py-10 md:grid-cols-[3rem_minmax(0,1fr)] lg:grid-cols-[3rem_minmax(0,1fr)_14rem] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-brand"
+        className="relative grid gap-x-8 gap-y-5 p-4 transition-colors active:bg-canvas md:grid-cols-[3rem_minmax(0,1fr)] md:px-0 md:py-10 md:active:bg-transparent lg:grid-cols-[3rem_minmax(0,1fr)_14rem] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-brand"
       >
         <span
           aria-hidden="true"
@@ -89,14 +89,14 @@ const ProjectRow = ({
           {String(index + 1).padStart(2, "0")}
         </span>
 
-        <div>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <h3 className="text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+        <div className="min-w-0">
+          <div className="flex items-center justify-between gap-3 md:flex-wrap md:items-baseline md:gap-x-6 md:gap-y-2">
+            <h3 className="min-w-0 text-2xl font-semibold tracking-tight text-ink [overflow-wrap:anywhere] md:text-3xl">
               {project.title}
             </h3>
 
-            <span className="inline-flex items-center gap-1.5 font-mono text-body-sm text-mute transition-colors group-hover:text-accent-brand">
-              Read case study
+            <span className="inline-flex size-8 shrink-0 items-center justify-center gap-1.5 rounded-full border border-hairline font-mono text-body-sm text-body transition-colors group-hover:text-accent-brand md:size-auto md:rounded-none md:border-0 md:text-mute">
+              <span className="sr-only md:not-sr-only">Read case study</span>
               <ArrowRight
                 aria-hidden="true"
                 className="h-3.5 w-3.5 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
@@ -108,7 +108,7 @@ const ProjectRow = ({
             {project.year} · {project.role}
           </p>
 
-          <p className="mt-4 max-w-2xl text-body-md leading-relaxed text-body">
+          <p className="mt-3 max-w-2xl text-body-lg leading-relaxed text-body md:mt-4 md:text-body-md">
             {project.summary}
           </p>
 

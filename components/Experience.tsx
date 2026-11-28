@@ -18,7 +18,7 @@ import Section from "./ui/Section";
  * mechanisms, in two different directions.
  */
 const Experience = () => (
-  <Section id="experience" eyebrow="Experience" title="Where I've done the work">
+  <Section id="experience" eyebrow="Experience" title="Where I’ve worked">
     <TrajectoryGraphic className="mb-10 ml-auto block h-auto w-40 sm:w-48" />
 
     <div className="relative">

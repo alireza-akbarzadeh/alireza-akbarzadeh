@@ -19,11 +19,11 @@ import ProjectRow from "./work/ProjectRow";
 const SelectedWork = () => (
   <Section
     id="projects"
-    eyebrow="Selected work"
-    title={`${projects.length} projects, and what each one had to solve`}
-    lede="Production platforms and the side projects where I get to push architecture further than a job usually allows. Each one has a full write-up."
+    eyebrow="Work"
+    title="What I’ve built"
+    lede="Case studies from production and side projects, with a closer look at the problems I worked on and why I made the decisions I did."
   >
-    <Reveal stagger as="ul" className="border-t border-hairline">
+    <Reveal stagger as="ul" className="space-y-3 md:space-y-0 md:border-t md:border-hairline">
       {projects.map((project, index) => (
         <ProjectRow key={project.slug} project={project} index={index} />
       ))}
