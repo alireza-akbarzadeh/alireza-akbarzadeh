@@ -1,325 +1,496 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
-import * as THREE from "three";
+import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import {
+  BufferGeometry,
+  DoubleSide,
+  ExtrudeGeometry,
+  Float32BufferAttribute,
+  MathUtils,
+  Path,
+  Shape,
+  Vector3,
+  type Group,
+  type Mesh,
+} from "three";
 
-/**
- * A GPU particle field: a displaced grid of points driven entirely by a vertex
- * shader. One draw call, no per-frame allocation, no state — the only thing
- * React does after mount is nothing at all.
- */
+type SceneTheme = "light" | "dark";
 
-// Amplitude of the crossing waves. Named because the normal below is the
-// analytic derivative of the same expression and the two must not drift apart.
-const WAVE_AMPLITUDE = 0.85;
+const WIDTH = 4.18;
+const DEPTH = 3.42;
+const THICKNESS = 0.12;
+const LAYERS = [
+  { x: -0.24, y: -0.98, z: 0.16, arrival: -0.72 },
+  { x: -0.09, y: -0.43, z: 0.08, arrival: -0.27 },
+  { x: 0.08, y: 0.15, z: 0, arrival: 0.24 },
+  { x: 0.24, y: 0.78, z: -0.08, arrival: 0.72 },
+] as const;
 
-const vertexShader = /* glsl */ `
-  uniform float uTime;
-  uniform vec2 uPointer;
-  uniform float uSize;
-  varying float vElevation;
-  varying float vDistance;
-  varying float vShade;
+type Point = readonly [x: number, z: number];
 
-  const float AMP = ${WAVE_AMPLITUDE};
+const ROUTES: readonly (readonly Point[])[] = [
+  [
+    [-1.86, 0.72],
+    [-1.55, 0.72],
+    [-1.12, 0.28],
+    [-0.8, 0.28],
+  ],
+  [
+    [-1.76, -1.4],
+    [-1.76, -0.95],
+    [-1.48, -0.67],
+    [-0.83, -0.67],
+    [-0.64, -0.46],
+  ],
+  [
+    [-0.32, -1.49],
+    [-0.32, -1.12],
+    [-0.15, -0.95],
+    [-0.15, -0.59],
+  ],
+  [
+    [0.95, -1.42],
+    [0.95, -1.07],
+    [0.63, -0.75],
+    [0.63, -0.5],
+  ],
+  [
+    [1.86, -0.92],
+    [1.51, -0.92],
+    [1.14, -0.55],
+    [0.87, -0.55],
+  ],
+  [
+    [1.88, 0.31],
+    [1.46, 0.31],
+    [1.24, 0.53],
+    [0.85, 0.53],
+  ],
+  [
+    [1.55, 1.43],
+    [1.55, 1.12],
+    [1.25, 0.82],
+    [0.62, 0.82],
+  ],
+  [
+    [0.48, 1.48],
+    [0.48, 1.19],
+    [0.28, 0.99],
+    [-0.15, 0.99],
+    [-0.39, 0.75],
+  ],
+  [
+    [-1.1, 1.43],
+    [-1.1, 1.17],
+    [-0.91, 0.98],
+    [-0.66, 0.98],
+  ],
+];
 
-  // A three-point rig, expressed as directions rather than THREE.Light objects.
-  // ShaderMaterial does not consume scene lights at all, so the usual
-  // ambient/key/fill trio has to be evaluated here by hand — the payoff is that
-  // it costs two dot products instead of three light uniforms plus the whole
-  // lights_fragment chunk.
-  const vec3 KEY_DIR  = vec3(-0.55,  0.62,  0.56);
-  const vec3 FILL_DIR = vec3( 0.68,  0.28,  0.68);
-
-  void main() {
-    vec3 pos = position;
-
-    // two crossing waves, slightly out of phase, so the field never visibly loops
-    float waveX = sin(pos.x * 0.55 + uTime * 0.42) * 0.5;
-    float waveY = sin(pos.y * 0.42 - uTime * 0.31) * 0.5;
-
-    // pointer acts as a soft gravity well
-    float pointerDist = distance(pos.xy, uPointer * 6.0);
-    float lift = smoothstep(4.0, 0.0, pointerDist);
-
-    pos.z += (waveX + waveY) * AMP + lift * 1.35;
-
-    // Analytic surface normal: d/dx and d/dy of the wave above. Cheaper and
-    // steadier than dFdx/dFdy in the fragment stage, which on a point cloud
-    // would differentiate across unrelated particles rather than across the
-    // surface they describe.
-    float dzdx = cos(pos.x * 0.55 + uTime * 0.42) * 0.5 * 0.55 * AMP;
-    float dzdy = cos(pos.y * 0.42 - uTime * 0.31) * 0.5 * 0.42 * AMP;
-    vec3 normal = normalize(vec3(-dzdx, -dzdy, 1.0));
-
-    // Ambient floor keeps the troughs legible instead of crushing them to the
-    // background; key carries the form; fill lifts the shadow side just enough
-    // that the wave never reads as a hard two-tone band.
-    float key  = max(dot(normal, KEY_DIR), 0.0);
-    float fill = max(dot(normal, FILL_DIR), 0.0);
-    vShade = clamp(0.34 + key * 0.62 + fill * 0.22, 0.0, 1.0);
-
-    vElevation = pos.z;
-    vDistance = length(pos.xy);
-
-    vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-    gl_Position = projectionMatrix * mvPosition;
-
-    // perspective-correct point size, clamped so nothing blows up close to camera
-    gl_PointSize = uSize * (1.0 + vElevation * 0.35) * (14.0 / -mvPosition.z);
-    gl_PointSize = clamp(gl_PointSize, 0.5, 7.0);
-  }
-`;
-
-const fragmentShader = /* glsl */ `
-  uniform vec3 uColorLow;
-  uniform vec3 uColorHigh;
-  uniform float uAlpha;
-  uniform vec2 uShadeRange;
-  varying float vElevation;
-  varying float vDistance;
-  varying float vShade;
-
-  void main() {
-    // round, soft-edged points instead of squares
-    float d = length(gl_PointCoord - vec2(0.5));
-    if (d > 0.5) discard;
-    float alpha = smoothstep(0.5, 0.15, d);
-
-    // fade the field out toward the edges so it dissolves instead of ending
-    alpha *= smoothstep(11.0, 3.5, vDistance);
-
-    // Amber is reserved for the crests: the field reads as neutral structure
-    // with the accent surfacing only where the wave peaks, rather than as a
-    // wash of brand colour. See DESIGN.md → "one chromatic token".
-    vec3 color = mix(uColorLow, uColorHigh, smoothstep(0.25, 1.8, vElevation));
-
-    // Light and dark disagree about which direction "lit" points. On the dark
-    // canvas a lit crest is brighter than its trough; on the pale canvas the
-    // same crest has to get *darker* to gain presence, because there is no
-    // headroom above the paper. uShadeRange carries that inversion — see
-    // PALETTES — so one shading term serves both themes.
-    color *= mix(uShadeRange.x, uShadeRange.y, vShade);
-
-    // Lit crests also sit a little more opaque than shadowed troughs, which
-    // reads as depth in both themes regardless of which way the value goes.
-    alpha *= mix(0.78, 1.0, vShade);
-
-    gl_FragColor = vec4(clamp(color, 0.0, 1.0), alpha * uAlpha);
-
-    // THREE.Color parses "#F2A93C" into the linear working space, but a
-    // ShaderMaterial writes gl_FragColor straight to an sRGB drawing buffer —
-    // so without this encode the amber landed at rgb(226,101,12), a burnt
-    // orange two steps off the design token, and the neutral collapsed to near
-    // black. Tone mapping is deliberately *not* included: these are exact UI
-    // tokens, and ACES would pull the accent off-hue again.
-    #include <colorspace_fragment>
-  }
-`;
-
-export type SceneTheme = "dark" | "light";
-
-/**
- * Additive blending is what makes the field glow on near-black — and exactly
- * what makes it disappear on near-white, since adding light to an already
- * bright canvas cannot darken it. Light mode therefore switches to normal
- * blending and inverts the value relationship: dark points laid over a pale
- * canvas instead of bright points over a dark one.
- *
- * The colours track the ink scale and the single amber accent from DESIGN.md —
- * the light values are the light theme's own accent, not the dark one reused.
- */
-const PALETTES: Record<
-  SceneTheme,
-  {
-    low: string;
-    high: string;
-    blending: THREE.Blending;
-    alpha: number;
-    /**
-     * [unlit, lit] multiplier applied to the point colour by the shading term.
-     * Dark reads lit-as-brighter; light has no headroom above the paper, so it
-     * reads lit-as-darker and the pair inverts. Both are anchored on 1.0 so the
-     * mid-tone still lands on the design token rather than drifting off it.
-     */
-    shade: [number, number];
-  }
-> = {
+// Palette follows the same warm accent and neutral canvases as the site.
+const PALETTE = {
   dark: {
-    low: "#3f3f46",
-    high: "#F2A93C",
-    blending: THREE.AdditiveBlending,
-    // Back up from 0.42. That value dated from the hero's previous composition,
-    // where the field had to stay out of the way of a headline set beside it.
-    // The headline is now large enough to hold the fold by itself, and a
-    // particle field nobody can see is pure cost — see HeroCanvas for the
-    // matching mask change.
-    alpha: 0.72,
-    shade: [0.5, 1.15],
+    plate: ["#39332c", "#362a22", "#3a3129", "#423225"],
+    edge: ["#352218", "#4c3727", "#524534", "#705130"],
+    rim: ["#86511f", "#966f47", "#8a684c", "#edaa58"],
+    chip: "#2b2119",
+    trace: "#e9a455",
+    mark: "#ffcc79",
+    dot: "#fff0bf",
+    guide: "#a4784b",
   },
   light: {
-    // Two steps lighter than the dark theme's neutral is deliberate: dark marks
-    // on a pale canvas gain contrast far faster than pale marks on a dark one,
-    // so matching the dark values here would read as dirt over the copy.
-    low: "#d4d4d8",
-    high: "#C9942E",
-    blending: THREE.NormalBlending,
-    // Light needs to be driven harder than dark for the same apparent presence:
-    // normal blending onto a near-white canvas has no glow to lean on, so the
-    // points only exist to the extent they actually darken the paper.
-    alpha: 0.82,
-    shade: [1.1, 0.66],
+    plate: ["#cdbba7", "#ded2c2", "#e7d8c4", "#f0dfc5"],
+    edge: ["#a08a71", "#b49b7c", "#b69b78", "#c8a57a"],
+    rim: ["#866847", "#947659", "#a28660", "#ac783a"],
+    chip: "#d6b58a",
+    trace: "#945516",
+    mark: "#8a4715",
+    dot: "#b15319",
+    guide: "#a17c54",
   },
 };
 
-type FieldProps = { count: number; animate: boolean; theme: SceneTheme };
+function roundedPlate(width: number, depth: number, radius: number) {
+  const x = width / 2;
+  const z = depth / 2;
+  const shape = new Shape();
+  shape.moveTo(-x + radius, -z);
+  shape.lineTo(x - radius, -z);
+  shape.quadraticCurveTo(x, -z, x, -z + radius);
+  shape.lineTo(x, z - radius);
+  shape.quadraticCurveTo(x, z, x - radius, z);
+  shape.lineTo(-x + radius, z);
+  shape.quadraticCurveTo(-x, z, -x, z - radius);
+  shape.lineTo(-x, -z + radius);
+  shape.quadraticCurveTo(-x, -z, -x + radius, -z);
+  return shape;
+}
 
-function ParticleField({ count, animate, theme }: FieldProps) {
-  const materialRef = useRef<THREE.ShaderMaterial>(null);
-  const pointer = useRef(new THREE.Vector2(0, 0));
-  const { viewport, invalidate } = useThree();
+function letterA(offset: number) {
+  const outline = new Shape();
+  const hole = new Path();
+  outline.moveTo(offset - 0.32, -0.37);
+  outline.lineTo(offset - 0.06, 0.38);
+  outline.lineTo(offset + 0.09, 0.38);
+  outline.lineTo(offset + 0.35, -0.37);
+  outline.lineTo(offset + 0.18, -0.37);
+  outline.lineTo(offset + 0.12, -0.18);
+  outline.lineTo(offset - 0.09, -0.18);
+  outline.lineTo(offset - 0.15, -0.37);
+  outline.closePath();
+  hole.moveTo(offset - 0.048, -0.028);
+  hole.lineTo(offset + 0.075, -0.028);
+  hole.lineTo(offset + 0.013, 0.165);
+  hole.closePath();
+  outline.holes.push(hole);
+  return outline;
+}
 
-  const positions = useMemo(() => {
-    const arr = new Float32Array(count * count * 3);
-    let i = 0;
-    for (let x = 0; x < count; x++) {
-      for (let y = 0; y < count; y++) {
-        arr[i++] = (x / (count - 1) - 0.5) * 22;
-        arr[i++] = (y / (count - 1) - 0.5) * 22;
-        arr[i++] = 0;
-      }
-    }
-    return arr;
-  }, [count]);
-
-  // Seeded once from the mount-time palette, then mutated in place on theme
-  // change (below) — rebuilding the object would force a new ShaderMaterial and
-  // restart uTime, snapping the wave mid-motion.
-  const uniforms = useMemo(() => {
-    const palette = PALETTES[theme];
-    return {
-      uTime: { value: 0 },
-      uPointer: { value: new THREE.Vector2(0, 0) },
-      uSize: { value: 2.6 },
-      // Neutral base, amber crest — the ink scale and the single accent from
-      // the design system, not a second palette.
-      uColorLow: { value: new THREE.Color(palette.low) },
-      uColorHigh: { value: new THREE.Color(palette.high) },
-      uAlpha: { value: palette.alpha },
-      uShadeRange: { value: new THREE.Vector2(...palette.shade) },
-    };
-    // Mount-time seed only; `theme` updates flow through the effect below.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    const material = materialRef.current;
-    if (!material) return;
-
-    const palette = PALETTES[theme];
-    material.uniforms.uColorLow.value.set(palette.low);
-    material.uniforms.uColorHigh.value.set(palette.high);
-    material.uniforms.uAlpha.value = palette.alpha;
-    material.uniforms.uShadeRange.value.set(...palette.shade);
-    material.blending = palette.blending;
-    material.needsUpdate = true;
-
-    // Under prefers-reduced-motion the canvas runs on "demand" and would keep
-    // showing the old palette until something else requested a frame.
-    invalidate();
-  }, [theme, invalidate]);
-
-  // The canvas sits under `pointer-events: none` — deliberately, so the hero's
-  // CTAs stay clickable through it — which also means R3F's own pointer plumbing
-  // never receives an event and `state.pointer` is pinned at (0, 0) forever.
-  // The gravity well in the vertex shader was therefore inert. Listening on the
-  // window restores it without putting a hit-target back over the buttons.
-  //
-  // Window-normalised rather than canvas-normalised on purpose: reading the
-  // canvas rect per move would force a layout on every pointer event, and the
-  // hero fills the viewport at the only scroll position where the field is
-  // visible, so the two agree closely enough for a background flourish.
-  useEffect(() => {
-    // Under prefers-reduced-motion the field renders one static frame; a
-    // pointer-reactive well is exactly the motion that setting asks us to drop.
-    if (!animate) return;
-
-    const onPointerMove = (event: PointerEvent) => {
-      pointer.current.set(
-        (event.clientX / window.innerWidth) * 2 - 1,
-        -(event.clientY / window.innerHeight) * 2 + 1
-      );
-    };
-
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    return () => window.removeEventListener("pointermove", onPointerMove);
-  }, [animate]);
-
-  useFrame((_state, delta) => {
-    const material = materialRef.current;
-    if (!material) return;
-
-    if (animate) {
-      material.uniforms.uTime.value += delta;
-    }
-
-    // ease the pointer instead of snapping to it
-    const target = material.uniforms.uPointer.value as THREE.Vector2;
-    target.x += (pointer.current.x - target.x) * Math.min(delta * 2.4, 1);
-    target.y += (pointer.current.y - target.y) * Math.min(delta * 2.4, 1);
-  });
-
-  return (
-    <points
-      rotation={[-Math.PI / 3.1, 0, 0]}
-      position={[0, -1.2, 0]}
-      scale={viewport.width < 6 ? 0.72 : 1}
-    >
-      <bufferGeometry>
-        {/* `args` already constructs BufferAttribute(positions, 3), which
-            derives count and itemSize itself — re-passing them as props just
-            reassigns the same numbers after the fact. */}
-        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
-      </bufferGeometry>
-      <shaderMaterial
-        ref={materialRef}
-        uniforms={uniforms}
-        vertexShader={vertexShader}
-        fragmentShader={fragmentShader}
-        transparent
-        depthWrite={false}
-        blending={PALETTES[theme].blending}
-      />
-    </points>
+function outlineGeometry(shape: Shape, height: number) {
+  return new BufferGeometry().setFromPoints(
+    shape.getPoints(6).map(({ x, y }) => new Vector3(x, height, -y)),
   );
 }
 
-type HeroSceneProps = {
-  /** Grid resolution per axis. Lower it on small screens. */
-  density?: number;
-  /** false → render a single static frame (prefers-reduced-motion). */
-  animate?: boolean;
-  /** Drives the palette and the blend mode — see PALETTES. */
-  theme?: SceneTheme;
+function createDetails() {
+  const plateShape = roundedPlate(WIDTH, DEPTH, 0.28);
+  const plate = new ExtrudeGeometry(plateShape, {
+    depth: THICKNESS,
+    bevelThickness: 0.045,
+    bevelSize: 0.046,
+    bevelSegments: 3,
+    curveSegments: 8,
+  }).rotateX(-Math.PI / 2);
+  const chipShape = roundedPlate(1.62, 1.14, 0.13);
+  const chip = new ExtrudeGeometry(chipShape, {
+    depth: 0.12,
+    bevelThickness: 0.035,
+    bevelSize: 0.035,
+    bevelSegments: 2,
+    curveSegments: 6,
+  }).rotateX(-Math.PI / 2);
+  const mark = new ExtrudeGeometry([letterA(-0.35), letterA(0.35)], {
+    depth: 0.027,
+    bevelEnabled: false,
+  }).rotateX(-Math.PI / 2);
+  const traceHeight = 0.171;
+  const tracePositions: number[] = [];
+  const padPositions: number[] = [];
+  const routes = ROUTES.map((points) => {
+    const nodes = points.map(([x, z]) => new Vector3(x, traceHeight, z));
+    let length = 0;
+    const distances = [0];
+    for (let index = 1; index < nodes.length; index++) {
+      const from = nodes[index - 1];
+      const to = nodes[index];
+      tracePositions.push(from.x, from.y, from.z, to.x, to.y, to.z);
+      length += from.distanceTo(to);
+      distances.push(length);
+    }
+    const { x, z } = nodes[0];
+    for (let side = 0; side < 8; side++) {
+      const start = (side * Math.PI) / 4;
+      const end = ((side + 1) * Math.PI) / 4;
+      padPositions.push(
+        x,
+        traceHeight,
+        z,
+        x + Math.cos(start) * 0.046,
+        traceHeight,
+        z + Math.sin(start) * 0.046,
+        x + Math.cos(end) * 0.046,
+        traceHeight,
+        z + Math.sin(end) * 0.046,
+      );
+    }
+    return { nodes, distances, length };
+  });
+  const traces = new BufferGeometry().setAttribute(
+    "position",
+    new Float32BufferAttribute(tracePositions, 3),
+  );
+  const pads = new BufferGeometry().setAttribute(
+    "position",
+    new Float32BufferAttribute(padPositions, 3),
+  );
+  const rim = outlineGeometry(plateShape, traceHeight);
+  const chipRim = outlineGeometry(chipShape, 0.158);
+  return { plate, chip, mark, traces, pads, rim, chipRim, routes };
+}
+
+function placeSignal(
+  signal: Mesh,
+  route: ReturnType<typeof createDetails>["routes"][number],
+  progress: number,
+) {
+  const distance = progress * route.length;
+  const next = route.distances.findIndex((length) => length >= distance);
+  const end = Math.max(1, next);
+  const previous = route.distances[end - 1];
+  signal.position.lerpVectors(
+    route.nodes[end - 1],
+    route.nodes[end],
+    (distance - previous) / (route.distances[end] - previous),
+  );
+  signal.position.y += 0.035;
+}
+
+type SceneProps = {
+  stage: RefObject<HTMLDivElement | null>;
+  theme: SceneTheme;
+  onReady: () => void;
+  onUnavailable: () => void;
 };
 
-const HeroScene = ({
-  density = 96,
-  animate = true,
-  theme = "dark",
-}: HeroSceneProps) => {
+const INTRO_SECONDS = 1.45;
+const SIGNAL_SECONDS = 2.45;
+const SIGNAL_ROUTES = [0, 5, 7] as const;
+
+function Boards({ stage, theme, onReady, onUnavailable }: SceneProps) {
+  const model = useRef<Group>(null);
+  const plates = useRef<(Group | null)[]>([]);
+  const signals = useRef<(Mesh | null)[]>([]);
+  const started = useRef<number | null>(null);
+  const input = useRef({ x: 0, y: 0, scroll: 0, visible: false });
+  const invalidate = useThree((state) => state.invalidate);
+  const renderer = useThree((state) => state.gl);
+  const details = useMemo(() => createDetails(), []);
+  const colors = PALETTE[theme];
+
+  useEffect(() => {
+    return () => {
+      const { plate, chip, mark, traces, pads, rim, chipRim } = details;
+      for (const geometry of [plate, chip, mark, traces, pads, rim, chipRim]) {
+        geometry.dispose();
+      }
+    };
+  }, [details]);
+
+  useEffect(() => {
+    const node = stage.current;
+    const hero = node?.closest("section");
+    if (!node || !hero) return;
+    const movement = input.current;
+    let inView = false;
+    let heroHeight = hero.clientHeight;
+
+    const updateVisibility = () => {
+      movement.visible = inView && !document.hidden;
+      if (movement.visible) invalidate();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updateVisibility();
+    });
+    const resize = new ResizeObserver(() => {
+      heroHeight = hero.clientHeight;
+    });
+    const scroll = () => {
+      if (!movement.visible) return;
+      movement.scroll = MathUtils.clamp(window.scrollY / heroHeight, 0, 1);
+      invalidate();
+    };
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || !movement.visible) return;
+      movement.x = (event.clientX / window.innerWidth) * 2 - 1;
+      movement.y = (event.clientY / window.innerHeight) * 2 - 1;
+      invalidate();
+    };
+    const resetPointer = () => {
+      movement.x = 0;
+      movement.y = 0;
+      if (movement.visible) invalidate();
+    };
+
+    observer.observe(node);
+    resize.observe(hero);
+    hero.addEventListener("pointermove", move, { passive: true });
+    hero.addEventListener("pointerleave", resetPointer);
+    window.addEventListener("scroll", scroll, { passive: true });
+    document.addEventListener("visibilitychange", updateVisibility);
+    renderer.domElement.addEventListener("webglcontextlost", onUnavailable);
+    onReady();
+
+    return () => {
+      observer.disconnect();
+      resize.disconnect();
+      hero.removeEventListener("pointermove", move);
+      hero.removeEventListener("pointerleave", resetPointer);
+      window.removeEventListener("scroll", scroll);
+      document.removeEventListener("visibilitychange", updateVisibility);
+      renderer.domElement.removeEventListener(
+        "webglcontextlost",
+        onUnavailable,
+      );
+    };
+  }, [stage, invalidate, renderer, onReady, onUnavailable]);
+
+  useFrame((_state, delta) => {
+    const group = model.current;
+    const movement = input.current;
+    if (!group || !movement.visible) return;
+
+    const now = performance.now();
+    started.current ??= now;
+    const time = (now - started.current) / 1000;
+    const step = Math.min(delta, 0.05);
+    const entrance = 1 - Math.pow(1 - Math.min(time / INTRO_SECONDS, 1), 4);
+    const arrival = 1 - entrance;
+    const pitch = -0.17 + movement.y * 0.15 + movement.scroll * 0.15;
+    const yaw = -0.22 + movement.x * 0.24;
+    const lift = 0.08 + movement.scroll * 0.38;
+
+    group.rotation.x = MathUtils.damp(group.rotation.x, pitch, 6, step);
+    group.rotation.y = MathUtils.damp(group.rotation.y, yaw, 6, step);
+    group.rotation.z = -0.06 - arrival * 0.18;
+    group.position.y = MathUtils.damp(group.position.y, lift, 6, step);
+
+    for (const [index, layer] of LAYERS.entries()) {
+      const board = plates.current[index];
+      if (!board) continue;
+      board.position.set(
+        layer.x + layer.arrival * arrival * 0.48,
+        layer.y + layer.arrival * (arrival + movement.scroll * 0.26),
+        layer.z,
+      );
+    }
+
+    for (const [index, route] of SIGNAL_ROUTES.entries()) {
+      const signal = signals.current[index];
+      if (!signal) continue;
+      const progress = (time - 0.44 - index * 0.34) / 1.16;
+      signal.visible = progress > 0 && progress < 1;
+      if (signal.visible) {
+        placeSignal(signal, details.routes[route], progress);
+        signal.scale.setScalar(Math.sin(progress * Math.PI));
+      }
+    }
+
+    if (
+      time < SIGNAL_SECONDS ||
+      Math.abs(group.rotation.x - pitch) +
+        Math.abs(group.rotation.y - yaw) +
+        Math.abs(group.position.y - lift) >
+        0.002
+    ) {
+      invalidate();
+    }
+  });
+
+  return (
+    <>
+      <ambientLight intensity={theme === "dark" ? 0.72 : 1.65} />
+      <directionalLight position={[-4, 7, 5]} color="#fff0d8" intensity={3.1} />
+      <directionalLight
+        position={[5, 0, -5]}
+        color="#ffb975"
+        intensity={1.36}
+      />
+      <group
+        ref={model}
+        rotation={[-0.17, -0.22, -0.24]}
+        position={[0, 0.08, 0]}
+        scale={0.84}
+      >
+        {LAYERS.map((layer, index) => (
+          <group
+            key={layer.y}
+            ref={(node) => {
+              plates.current[index] = node;
+            }}
+            position={[
+              layer.x + layer.arrival * 0.48,
+              layer.y + layer.arrival,
+              layer.z,
+            ]}
+          >
+            <mesh geometry={details.plate}>
+              <meshStandardMaterial
+                attach="material-0"
+                color={colors.plate[index]}
+                metalness={theme === "dark" ? 0.36 : 0.18}
+                roughness={0.34}
+              />
+              <meshStandardMaterial
+                attach="material-1"
+                color={colors.edge[index]}
+                metalness={theme === "dark" ? 0.52 : 0.27}
+                roughness={0.38}
+              />
+            </mesh>
+            <lineLoop geometry={details.rim}>
+              <lineBasicMaterial color={colors.rim[index]} toneMapped={false} />
+            </lineLoop>
+            <lineSegments geometry={details.traces}>
+              <lineBasicMaterial
+                color={index === 3 ? colors.trace : colors.guide}
+                transparent
+                opacity={index === 3 ? 0.83 : 0.33}
+                toneMapped={false}
+              />
+            </lineSegments>
+            {index === 3 && (
+              <>
+                <mesh geometry={details.pads}>
+                  <meshBasicMaterial
+                    color={colors.trace}
+                    side={DoubleSide}
+                    toneMapped={false}
+                  />
+                </mesh>
+                <group position={[0, THICKNESS + 0.034, 0]}>
+                  <mesh geometry={details.chip}>
+                    <meshStandardMaterial
+                      color={colors.chip}
+                      metalness={0.5}
+                      roughness={0.28}
+                    />
+                  </mesh>
+                  <lineLoop geometry={details.chipRim}>
+                    <lineBasicMaterial
+                      color={colors.trace}
+                      transparent
+                      opacity={0.66}
+                      toneMapped={false}
+                    />
+                  </lineLoop>
+                  <mesh geometry={details.mark} position={[0, 0.156, 0]}>
+                    <meshBasicMaterial color={colors.mark} toneMapped={false} />
+                  </mesh>
+                </group>
+                {SIGNAL_ROUTES.map((route, index) => (
+                  <mesh
+                    key={route}
+                    visible={false}
+                    ref={(node) => {
+                      signals.current[index] = node;
+                    }}
+                  >
+                    <sphereGeometry args={[0.093, 10, 8]} />
+                    <meshBasicMaterial color={colors.dot} toneMapped={false} />
+                  </mesh>
+                ))}
+              </>
+            )}
+          </group>
+        ))}
+      </group>
+    </>
+  );
+}
+
+export default function HeroScene(props: SceneProps) {
   return (
     <Canvas
-      camera={{ position: [0, 0, 12], fov: 42 }}
-      dpr={[1, 1.75]}
-      gl={{ antialias: false, powerPreference: "high-performance" }}
-      frameloop={animate ? "always" : "demand"}
-      style={{ pointerEvents: "none" }}
+      camera={{ position: [4.75, 5.55, 7.9], fov: 34 }}
+      dpr={[1, 1.5]}
+      frameloop="demand"
+      gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
+      fallback={null}
     >
-      <ParticleField count={density} animate={animate} theme={theme} />
+      <Boards {...props} />
     </Canvas>
   );
-};
-
-export default HeroScene;
+}

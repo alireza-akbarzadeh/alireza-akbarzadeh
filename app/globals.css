@@ -122,20 +122,6 @@
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* The hero's WebGL field fading up once it mounts. It ends at 0.9 rather than
-     1 because that is the opacity the canvas holds at rest in both themes —
-     animating to 1 would brighten the field past its designed strength and then
-     leave it there. */
-  --animate-canvas-in: canvas-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-
-  @keyframes canvas-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 0.9;
-    }
-  }
 }
 
 /*

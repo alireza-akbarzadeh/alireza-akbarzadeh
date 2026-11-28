@@ -105,16 +105,17 @@ export const SectionHeader = ({ eyebrow, title, lede }: SectionHeaderProps) => {
           .from(
             "[data-header='lede']",
             {
-              opacity: 0,
-              y: 14,
+              opacity: 0.65,
+              y: 8,
               duration: DURATION.base,
               ease: EASE.out,
             },
-            "-=0.45"
+            STAGGER.base
           );
 
         return () => timeline.kill();
       });
+      return () => mm.revert();
     },
     { scope: container }
   );
