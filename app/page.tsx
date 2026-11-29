@@ -5,6 +5,7 @@ import Stack from "@/components/Stack";
 import Footer from "@/components/Footer";
 import Contact from "@/components/Contact";
 import CaseStudy from "@/components/CaseStudy";
+import EngineeringLab from "@/components/engineering-lab/EngineeringLab";
 import Experience from "@/components/Experience";
 import SelectedWork from "@/components/SelectedWork";
 
@@ -15,6 +16,7 @@ const Home = () => (
       <Hero />
       <About />
       <SelectedWork />
+      <EngineeringLab />
       <CaseStudy />
       <Experience />
       <Stack />
