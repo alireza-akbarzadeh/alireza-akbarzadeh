@@ -1,0 +1,323 @@
+.experience {
+  margin-top: 4rem;
+  scroll-margin-top: 6rem;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  height: clamp(29rem, 48vw, 38rem);
+  overflow: hidden;
+  perspective: 1100px;
+  border: 1px solid hsl(var(--hairline));
+  border-radius: 1rem;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      hsl(var(--accent-brand) / 0.16),
+      transparent 70%
+    ),
+    hsl(var(--canvas-elevated));
+}
+.stage::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  z-index: -1;
+  opacity: 0.3;
+  background: radial-gradient(
+      circle,
+      hsl(var(--accent-brand) / 0.35) 1px,
+      transparent 1px
+    )
+    center / 20px 20px;
+}
+.screenshot {
+  position: absolute;
+  inset: 10% 7%;
+  display: grid;
+  align-content: center;
+  transform: rotateX(8deg) rotateY(-12deg) scale(0.9);
+  transition:
+    transform 850ms var(--ease-out-expo),
+    opacity 500ms var(--ease-out-quart);
+}
+.screenshot img {
+  width: 100%;
+  height: auto;
+  border: 1px solid hsl(var(--accent-brand) / 0.4);
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 50px hsl(var(--ink) / 0.12);
+}
+.screenLabel {
+  margin-top: 1.25rem;
+  font: 400 0.75rem/1.5 var(--font-mono);
+  color: hsl(var(--mute));
+  text-align: center;
+}
+.workspace {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  visibility: hidden;
+}
+.panel {
+  position: absolute;
+  width: 46%;
+  border: 1px solid hsl(var(--accent-brand) / 0.35);
+  border-radius: 0.75rem;
+  background: hsl(var(--canvas-elevated));
+  color: hsl(var(--ink));
+  opacity: 0;
+  transform: translate3d(0, 4rem, -250px) rotateX(12deg) scale(0.95);
+  transition:
+    transform 850ms var(--ease-out-expo),
+    opacity 500ms var(--ease-out-quart);
+  box-shadow:
+    0 8px 0 hsl(var(--accent-brand) / 0.12),
+    0 24px 50px hsl(var(--ink) / 0.08);
+}
+.panel h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid hsl(var(--hairline));
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.panel h4 span {
+  margin-left: auto;
+  color: hsl(var(--mute));
+  font: 400 0.7rem var(--font-mono);
+}
+.panel pre {
+  margin: 0;
+  padding: 1.5rem 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 400 clamp(0.7rem, 1.2vw, 0.85rem)/1.9 var(--font-mono);
+}
+.editor {
+  top: 10%;
+  left: 6%;
+}
+.runtime {
+  top: 21%;
+  right: 6%;
+  width: 35%;
+}
+.output {
+  bottom: 10%;
+  left: 16%;
+  width: 56%;
+}
+.comment,
+.panelNote {
+  color: hsl(var(--mute));
+}
+.keyword,
+.runtimeMark {
+  color: hsl(var(--accent-brand));
+}
+.panelNote {
+  padding: 0 1rem 1rem;
+  font-size: 0.75rem;
+}
+.runtimeBody {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.3rem;
+}
+.runtimeBody p {
+  font-size: 0.8rem;
+}
+.runtimeBody .comment {
+  font-size: 0.7rem;
+}
+.runtimeMark {
+  font: 500 1.5rem/1.4 var(--font-mono);
+}
+.outputBody {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1.2rem;
+  font-size: 0.8rem;
+  min-height: 8rem;
+}
+.outputBody code {
+  font: 400 0.8rem/1.7 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.placeholder {
+  color: hsl(var(--mute));
+}
+.edit {
+  position: relative;
+  color: hsl(var(--accent-brand));
+  border-bottom: 2px solid currentColor;
+}
+.caret {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding: 0.1rem 0.3rem;
+  background: hsl(var(--accent-brand));
+  color: hsl(var(--canvas));
+  border-radius: 0.2rem;
+  font-size: 0.65rem;
+}
+.actions {
+  display: grid;
+  gap: 0.8rem;
+  padding-top: 1.5rem;
+}
+.experience[data-open="true"] .screenshot {
+  opacity: 0;
+  transform: translateZ(300px) scale(1.15);
+  pointer-events: none;
+}
+.experience[data-open="true"] .workspace {
+  visibility: visible;
+}
+.experience[data-open="true"] .panel {
+  opacity: 1;
+}
+.experience[data-open="true"] .editor {
+  transform: rotateY(12deg) rotateX(4deg) translateZ(20px);
+}
+.experience[data-open="true"] .runtime {
+  transform: rotateY(-16deg) translateZ(55px);
+}
+.experience[data-open="true"] .output {
+  transform: rotateX(8deg) rotateY(6deg) translateZ(95px);
+}
+.signal {
+  position: absolute;
+  left: 15%;
+  bottom: 10%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: hsl(var(--accent-brand));
+  box-shadow: 0 0 25px hsl(var(--accent-brand) / 0.7);
+  animation: execute 1200ms var(--ease-out-quart) both;
+}
+.result {
+  animation: print-result 1600ms linear both;
+}
+.merged {
+  animation: print-result 650ms linear both;
+}
+@keyframes execute {
+  0% {
+    opacity: 0;
+    transform: translate3d(-150px, -100px, 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-80px, 120px, 0);
+  }
+}
+@keyframes print-result {
+  0%,
+  70% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@media (max-width: 47.99rem) {
+  .stage {
+    height: clamp(16rem, 60vw, 28rem);
+  }
+  .experience[data-open="true"] .stage {
+    height: auto;
+  }
+  .experience[data-open="true"] .workspace {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    padding: 1rem;
+  }
+  .experience[data-open="true"] .panel {
+    position: relative;
+    inset: auto;
+    width: 100%;
+  }
+  .screenshot {
+    inset: 0 5%;
+    transform: rotateX(6deg) rotateY(-8deg) scale(0.98);
+  }
+  .editor {
+    top: 4%;
+    left: 5%;
+    width: 90%;
+  }
+  .runtime {
+    top: 39%;
+    left: 5%;
+    width: 90%;
+  }
+  .output {
+    top: 67%;
+    bottom: auto;
+    left: 5%;
+    width: 90%;
+  }
+  .experience[data-open="true"] .editor,
+  .experience[data-open="true"] .runtime,
+  .experience[data-open="true"] .output {
+    transform: none;
+  }
+  .panel pre {
+    padding-block: 1.25rem;
+  }
+  .runtimeBody {
+    padding: 1rem;
+  }
+  .signal {
+    animation: none;
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screenshot,
+  .panel {
+    transition: opacity 150ms linear;
+    transform: none !important;
+  }
+  .signal {
+    display: none;
+  }
+  .result,
+  .merged {
+    animation: none;
+  }
+}
+.experience[data-instant="true"] .panel,
+.experience[data-instant="true"] .screenshot {
+  transition: none;
+}
+.experience[data-instant="true"] .signal {
+  display: none;
+}
+.experience[data-instant="true"] .result,
+.experience[data-instant="true"] .merged {
+  animation: none;
+}

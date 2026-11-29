@@ -2,6 +2,7 @@ import { projects } from "@/data/projects";
 import Reveal from "./ui/Reveal";
 import Section from "./ui/Section";
 import ProjectRow from "./work/ProjectRow";
+import InsideNovaStudio from "./work/InsideNovaStudio";
 
 /**
  * Projects render as a list rather than a card grid on purpose: a list reads as
@@ -28,6 +29,7 @@ const SelectedWork = () => (
         <ProjectRow key={project.slug} project={project} index={index} />
       ))}
     </Reveal>
+    <InsideNovaStudio />
   </Section>
 );
 
