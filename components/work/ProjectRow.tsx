@@ -132,6 +132,9 @@ const ProjectRow = ({
           </div>
         </div>
       </Link>
+      {project.slug === "novastudio" && (
+        <a href="#inside-novastudio" className="relative mb-5 ml-4 inline-flex min-h-11 items-center rounded-button border border-hairline px-4 text-body-sm text-accent-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-brand md:ml-20">Explore inside NovaStudio</a>
+      )}
     </li>
   );
 };
