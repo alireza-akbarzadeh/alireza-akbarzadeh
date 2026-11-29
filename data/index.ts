@@ -10,7 +10,7 @@ export const navItems = [
 export const heroFacts = [
   { value: "6 years", label: "building production web apps" },
   { value: "3 products", label: "share one design system" },
-  { value: "~30%", label: "better load performance at Tapsi Shop" },
+  { value: "~30%", label: "better Tapsi Shop homepage load performance" },
 ];
 
 export const principles = [

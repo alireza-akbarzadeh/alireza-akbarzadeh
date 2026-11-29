@@ -52,6 +52,25 @@ export type ProjectShot = {
   srcDark?: string;
 };
 
+export type ProjectComparison = {
+  title: string;
+  lead: string;
+  before: string;
+  after: string;
+  outcome: string;
+};
+
+type ProjectDemo = {
+  title: string;
+  description: string;
+  src: string;
+  poster: string;
+  tourUrl: string;
+};
+
+export const featuredProjectSlug = "tapsi-shop";
+export const featuredProjectPath = `/work/${featuredProjectSlug}`;
+
 export type Project = {
   slug: string;
   title: string;
@@ -70,6 +89,8 @@ export type Project = {
   stackDetail: { group: string; items: string[] }[];
   links: ProjectLink[];
   sections: ProjectSection[];
+  comparison?: ProjectComparison;
+  demo?: ProjectDemo;
   /** Real captures only. Omit entirely until one exists. */
   shots?: ProjectShot[];
   /** Layer diagram, when the project's shape is worth showing. */
@@ -78,7 +99,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "tapsi-shop",
+    slug: featuredProjectSlug,
     title: "Tapsi Shop",
     tagline: "How three frontend teams ship independently",
     summary:
@@ -114,11 +135,13 @@ export const projects: Project[] = [
       },
     ],
     links: [{ label: "Visit Tapsi Shop", href: "https://tapsi.shop" }],
-    // TODO (Alireza): check this against the real repo before it goes live.
-    // It is written from the Approach/Trade-offs copy above plus Feature-Sliced
-    // Design's own canonical layer names — nothing here was inferred about your
-    // structure beyond what you already wrote. Rename or drop any layer that
-    // does not match, rather than leaving a diagram that is nearly true.
+    comparison: {
+      title: "Giving each feature clear ownership",
+      lead: "I introduced Feature-Sliced Design across the storefront, admin, and vendor panels and helped build the design system they share.",
+      before: "Some features relied on state without a clear owner. Data fetching lived in different places, so a change in one panel could affect another team’s work.",
+      after: "Each feature owns its state and data flow. The three panels use shared components and design tokens documented in Storybook.",
+      outcome: "Teams can work in parallel with clearer boundaries for changes, while shared components keep the interfaces consistent.",
+    },
     architecture: {
       surfaces: [
         { name: "Storefront", note: "Customer-facing commerce" },
@@ -132,28 +155,16 @@ export const projects: Project[] = [
           shared: true,
         },
         {
-          name: "Pages",
-          note: "Route entry points with rendering and caching chosen per route.",
+          name: "Feature boundaries",
+          note: "Each panel’s features own their state and data flow.",
         },
         {
-          name: "Widgets",
-          note: "Composite blocks assembled from features and entities.",
-        },
-        {
-          name: "Features",
-          note: "Isolated user actions that teams can change independently.",
-        },
-        {
-          name: "Entities",
-          note: "Domain models with explicit state ownership.",
-        },
-        {
-          name: "Shared",
-          note: "Typed API contracts, utilities, and UI primitives.",
+          name: "API contracts",
+          note: "Typed contracts define the data features receive.",
         },
       ],
       footnote:
-        "In Feature-Sliced Design, layers import from the layers below them. This makes it easier to see which parts of the app might be affected by a change.",
+        "A high-level view of the ownership boundaries and shared components across the three panels.",
     },
     sections: [
       {
@@ -174,7 +185,7 @@ export const projects: Project[] = [
       {
         id: 4,
         label: "Result",
-        body: "Core Web Vitals and load performance improved by roughly 30%. Feature delivery got about 20% faster, production bugs fell by about 20%, and the three panels stayed consistent as they evolved.",
+        body: "The three panels stayed consistent as they evolved, and the teams had more room to ship independently. On the storefront homepage, caching improved load performance by roughly 30%.",
       },
     ],
   },
@@ -379,6 +390,14 @@ export const projects: Project[] = [
         href: "https://github.com/alireza-akbarzadeh/NovaStudio",
       },
     ],
+    demo: {
+      title: "NovaStudio guided tour",
+      description:
+        "Walk through a sample workspace, from the file explorer and terminal to debugging and shipping.",
+      src: "/work/novastudio/guided-tour.mp4",
+      poster: "/work/novastudio/guided-tour.webp",
+      tourUrl: "https://polarity-six.vercel.app/#demo",
+    },
     sections: [
       {
         id: 1,
